@@ -5,7 +5,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>@yield('title', 'Elvirex Communication')</title>
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="pIdYKTKDjkN8tWGgqj1YEHOPh_wZVxUyY7cLKe0jsYA" />
+
+    <!-- Schema.org / Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "ELVIREX Digital",
+      "image": "{{ asset('assets/images/logo.png') }}",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Cotonou",
+        "addressCountry": "BJ"
+      },
+      "telephone": "+2290143721865",
+      "url": "{{ url('/') }}"
+    }
+    </script>
+
+    <!-- SEO Meta Tags -->
+    <title>@yield('title', 'Agence de Communication Digitale au Bénin | ELVIREX Digital')</title>
+    <meta name="description" content="@yield('meta_description', 'ELVIREX Digital, agence de communication au Bénin : création de sites web, branding, design graphique, marketing digital et gestion des réseaux sociaux.')">
+
+    <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:title" content="@yield('og_title', 'ELVIREX Digital | Agence de Communication Digitale au Bénin')">
+    <meta property="og:description" content="@yield('og_description', 'Création de sites web, branding, design graphique, communication digitale et stratégie de communication au Bénin.')">
+    <meta property="og:image" content="@yield('og_image', asset('assets/images/logo.png'))">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('og_title', 'ELVIREX Digital | Agence de Communication Digitale au Bénin')">
+    <meta name="twitter:description" content="@yield('og_description', 'Création de sites web, branding, design graphique, communication digitale et stratégie de communication au Bénin.')">
+    <meta name="twitter:image" content="@yield('og_image', asset('assets/images/logo.png'))">
 
     <link rel="icon" type="image/png" href="{{ asset('assets/images/logo.png') }}?v={{ time() }}">
 
@@ -24,11 +59,11 @@
 
         <div class="logo flex items-center">
             <a href="{{ url('/') }}">
-                <img src="{{ asset('assets/images/logo.png') }}" alt="Logo Elvirex" class="h-16 w-auto">
+                <img src="{{ asset('assets/images/logo.png') }}" alt="Logo Elvirex Digital" class="h-16 w-auto">
             </a>
         </div>
 
-        <button id="menuBtn" class="md:hidden flex flex-col space-y-1 focus:outline-none">
+        <button id="menuBtn" class="md:hidden flex flex-col space-y-1 focus:outline-none" aria-label="Ouvrir le menu">
             <span class="block w-6 h-0.5 bg-black"></span>
             <span class="block w-6 h-0.5 bg-black"></span>
             <span class="block w-6 h-0.5 bg-black"></span>
@@ -39,7 +74,7 @@
             <div class="p-6">
 
                 <button id="closeSidebar"
-                    class="text-white hover:text-[#CA161A] absolute top-4 right-4 focus:outline-none">
+                    class="text-white hover:text-[#CA161A] absolute top-4 right-4 focus:outline-none" aria-label="Fermer le menu">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -51,9 +86,7 @@
                     <ul class="flex flex-col space-y-4">
                         @php
                             $activeClassesMobile = 'text-[#CA161A] border-l-4 border-[#CA161A]';
-                            // Survol en jaune rétabli
-                            $defaultClassesMobile =
-                                'text-white border-l-4 border-transparent hover:border-[#CA161A] hover:text-yellow-600';
+                            $defaultClassesMobile = 'text-white border-l-4 border-transparent hover:border-[#CA161A] hover:text-yellow-600';
                         @endphp
 
                         <li><a href="{{ url('/') }}"
@@ -92,9 +125,7 @@
             <ul class="flex items-center gap-6 md:gap-8 text-black font-semibold">
                 @php
                     $activeClassesDesktop = 'text-[#CA161A] border-b-2 border-[#CA161A]';
-                    // Survol en jaune rétabli
-                    $defaultClassesDesktop =
-                        'border-b-2 border-transparent hover:text-yellow-600 hover:border-[#CA161A]';
+                    $defaultClassesDesktop = 'border-b-2 border-transparent hover:text-yellow-600 hover:border-[#CA161A]';
                 @endphp
 
                 <li><a href="{{ url('/') }}"
@@ -150,8 +181,7 @@
                             $socials = [
                                 [
                                     'icon' => 'ph-instagram-logo',
-                                    'url' =>
-                                        'https://www.instagram.com/elvirex_communication?igsh=MWJkY2I3eWwyazRraQ==',
+                                    'url' => 'https://www.instagram.com/elvirex_communication?igsh=MWJkY2I3eWwyazRraQ==',
                                 ],
                                 [
                                     'icon' => 'ph-facebook-logo',
@@ -164,7 +194,7 @@
                             ];
                         @endphp
                         @foreach ($socials as $social)
-                            <a href="{{ $social['url'] }}"
+                            <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
                                 class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center transition-all duration-300 hover:bg-[#CA161A] hover:border-[#CA161A] text-white">
                                 <i class="ph {{ $social['icon'] }} text-xl"></i>
                             </a>
@@ -173,59 +203,41 @@
                 </div>
 
                 <div>
-                    <h3
-                        class="text-[#E5B420] font-bold uppercase tracking-wider text-sm mb-6 border-b-2 border-[#E5B420] inline-block pb-1">
+                    <p class="text-[#E5B420] font-bold uppercase tracking-wider text-sm mb-6 border-b-2 border-[#E5B420] inline-block pb-1">
                         Liens Rapides
-                    </h3>
+                    </p>
                     <ul class="space-y-3 text-sm">
-                        <li><a href="{{ url('/') }}"
-                                class="text-gray-300 hover:text-[#CA161A] transition-colors">Accueil</a></li>
-                        <li><a href="{{ url('/services') }}"
-                                class="text-gray-300 hover:text-[#CA161A] transition-colors">Services</a></li>
-                        <li><a href="{{ url('/portfolio') }}"
-                                class="text-gray-300 hover:text-[#CA161A] transition-colors">Portfolio</a></li>
-                        <li><a href="{{ url('/a-propos') }}"
-                                class="text-gray-300 hover:text-[#CA161A] transition-colors">À propos</a></li>
-                        <li><a href="{{ url('/blog') }}"
-                                class="text-gray-300 hover:text-[#CA161A] transition-colors">Blog</a></li>
-                        <li><a href="{{ url('/contact') }}"
-                                class="text-gray-300 hover:text-[#CA161A] transition-colors">Contact</a></li>
+                        <li><a href="{{ url('/') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Accueil</a></li>
+                        <li><a href="{{ url('/services') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Services</a></li>
+                        <li><a href="{{ url('/portfolio') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Portfolio</a></li>
+                        <li><a href="{{ url('/a-propos') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">À propos</a></li>
+                        <li><a href="{{ url('/blog') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Blog</a></li>
+                        <li><a href="{{ url('/contact') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Contact</a></li>
                         @auth
                             @if (auth()->user()->role === 'admin')
-                                <li><a href="{{ route('admin.index') }}"
-                                        class="text-gray-300 hover:text-[#CA161A] transition-colors">Panel Admin</a></li>
+                                <li><a href="{{ route('admin.index') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Panel Admin</a></li>
                             @endif
                         @endauth
                     </ul>
                 </div>
 
                 <div>
-                    <h3
-                        class="text-[#E5B420] font-bold uppercase tracking-wider text-sm mb-6 border-b-2 border-[#E5B420] inline-block pb-1">
+                    <p class="text-[#E5B420] font-bold uppercase tracking-wider text-sm mb-6 border-b-2 border-[#E5B420] inline-block pb-1">
                         Nos Services
-                    </h3>
+                    </p>
                     <ul class="space-y-3 text-sm">
-                        <li><a href="{{ url('/services#community') }}"
-                                class="text-gray-300 hover:text-[#CA161A] transition-colors">Community Management</a>
-                        </li>
-                        <li><a href="{{ url('/services#web') }}"
-                                class="text-gray-300 hover:text-[#CA161A] transition-colors">Création de Site Web</a>
-                        </li>
-                        <li><a href="{{ url('/services#pub') }}"
-                                class="text-gray-300 hover:text-[#CA161A] transition-colors">Publicité Digitale</a>
-                        </li>
-                        <li><a href="{{ url('/services#event') }}"
-                                class="text-gray-300 hover:text-[#CA161A] transition-colors">Événementiel</a></li>
-                        <li><a href="{{ url('/services#design') }}"
-                                class="text-gray-300 hover:text-[#CA161A] transition-colors">Graphisme</a></li>
+                        <li><a href="{{ url('/services#community') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Community Management</a></li>
+                        <li><a href="{{ url('/services#web') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Création de Site Web</a></li>
+                        <li><a href="{{ url('/services#pub') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Publicité Digitale</a></li>
+                        <li><a href="{{ url('/services#event') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Événementiel</a></li>
+                        <li><a href="{{ url('/services#design') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Graphisme</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h3
-                        class="text-[#E5B420] font-bold uppercase tracking-wider text-sm mb-6 border-b-2 border-[#E5B420] inline-block pb-1">
+                    <p class="text-[#E5B420] font-bold uppercase tracking-wider text-sm mb-6 border-b-2 border-[#E5B420] inline-block pb-1">
                         Contact
-                    </h3>
+                    </p>
                     <ul class="space-y-4 text-sm text-gray-300">
                         <li class="flex items-start">
                             <i class="ph ph-map-pin text-[#CA161A] text-xl mr-3 mt-1"></i>
@@ -241,36 +253,27 @@
                         </li>
                         <li class="flex items-center">
                             <i class="ph ph-envelope text-[#CA161A] text-xl mr-3"></i>
-                            <a href="mailto:elvirex@gmail.com"
-                                class="hover:text-white transition-colors">elvirex@gmail.com</a>
+                            <a href="mailto:elvirex@gmail.com" class="hover:text-white transition-colors">elvirex@gmail.com</a>
                         </li>
                     </ul>
                 </div>
             </div>
 
             <hr class="border-white/10 mt-12 mb-6">
-            <div
-                class="flex flex-col md:row justify-between items-center text-[10px] md:text-xs text-gray-500 space-y-4 md:space-y-0 uppercase tracking-widest font-medium">
+            <div class="flex flex-col md:flex-row justify-between items-center text-[10px] md:text-xs text-gray-500 space-y-4 md:space-y-0 uppercase tracking-widest font-medium">
                 <div class="text-center md:text-left">
                     &copy; 2026 <span class="text-white">Elvirex Communication</span>. Tous droits réservés.
                 </div>
                 <div class="flex space-x-6">
-                    <a href="{{ url('/mentions-legales') }}" class="hover:text-[#CA161A] transition-colors">Mentions
-                        légales</a>
-                    <a href="{{ url('/politique-confidentialite') }}"
-                        class="hover:text-[#CA161A] transition-colors">Confidentialité</a>
+                    <a href="{{ url('/mentions-legales') }}" class="hover:text-[#CA161A] transition-colors">Mentions légales</a>
+                    <a href="{{ url('/politique-confidentialite') }}" class="hover:text-[#CA161A] transition-colors">Confidentialité</a>
                     <a href="{{ route('admin.index') }}" class="hover:text-[#CA161A] transition-colors">Panel Admin</a>
                 </div>
             </div>
         </div>
-
-
-        
     </footer>
 
- 
-
-    <button id="scrollToTopBtn"
+    <button id="scrollToTopBtn" aria-label="Retour en haut"
         class="fixed bottom-6 right-6 z-50 p-3 bg-[#CA161A] text-white rounded-full shadow-xl 
         transition-all duration-300 opacity-0 pointer-events-none hover:bg-red-800 hover:scale-110 transform">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
