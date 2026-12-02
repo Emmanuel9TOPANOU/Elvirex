@@ -5,6 +5,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\BlogController;
+use App\Models\Article;
 use App\Models\Project;
 
 // Contrôleurs Admin
@@ -20,8 +21,10 @@ use App\Http\Controllers\Admin\DashboardController;
 */
 
 Route::get('/', function () {
-    $projects = Project::latest()->take(4)->get();
-    return view('welcome', compact('projects'));
+    $projects = Project::latest()->take(3)->get();
+    $articles = Article::where('is_published', true)->latest()->take(3)->get();
+
+    return view('welcome', compact('projects', 'articles'));
 })->name('home');
 Route::get('/services', function () { return view('services'); })->name('services');
 Route::get('/a-propos', function () { return view('a-propos'); })->name('about');
@@ -29,6 +32,7 @@ Route::get('/contact', function () { return view('contact'); })->name('contact')
 
 // --- PORTFOLIO ---
 Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio');
+Route::get('/portfolio/{project}', [PortfolioController::class, 'show'])->name('portfolio.show');
 
 // --- BLOG ---
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');

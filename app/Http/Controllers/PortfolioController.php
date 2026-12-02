@@ -3,14 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
-use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class PortfolioController extends Controller
 {
-    public function index()
+    public function index(): View
     {
-        // Récupère tous les projets pour les envoyer à la vue portfolio.blade.php
         $projects = Project::latest()->get();
+
         return view('portfolio', compact('projects'));
+    }
+
+    public function show(Project $project): View
+    {
+        return view('project-detail', compact('project'));
     }
 }

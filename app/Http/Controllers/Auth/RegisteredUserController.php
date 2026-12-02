@@ -8,7 +8,7 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 
@@ -19,9 +19,9 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        // Rediriger vers la page d'accueil ou login si quelqu'un tente d'accéder à /register
-    return redirect('/'); 
-    // ou return view('auth.register'); si tu décides de le laisser
+        $this->ensureAdminDoesNotExist();
+
+        return view('auth.register');
     }
 
     /**
@@ -31,22 +31,33 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+        $user = DB::transaction(function () use ($validated) {
+            User::query()->orderBy('id')->lockForUpdate()->get(['id']);
+            $this->ensureAdminDoesNotExist();
+
+            return User::create([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'password' => $validated['password'],
+                'role' => 'admin',
+            ]);
+        });
 
         event(new Registered($user));
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        return redirect()->route('admin.index');
+    }
+
+    private function ensureAdminDoesNotExist(): void
+    {
+        abort_if(User::where('role', 'admin')->exists(), 404);
     }
 }

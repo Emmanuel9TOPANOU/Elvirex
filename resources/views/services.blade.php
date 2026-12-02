@@ -8,80 +8,87 @@
     <main class="mt-24">
 
         <!-- Section Services -->
-        <section
-            class="relative h-[50vh] sm:h-[70vh] md:h-[50vh] lg:h-[80vh] bg-cover bg-center text-white flex items-center justify-center p-4"
-            style="background-image: url('{{ asset('assets/images/Elvi_46.jpeg') }}');" data-aos-duration="500">
+        <section class="bg-[#F8F9FC] py-16 md:py-24 lg:py-32">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Titre -->
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-[#111827] font-sans tracking-tight mb-4">
+                    Services
+                </h1>
 
-            <div class="absolute inset-0 bg-black opacity-75"></div>
-
-            <div class="relative z-10 text-center px-4">
-
-                <h2 class="text-6xl sm:text-4xl md:text-5xl font-lora font-bold mb-4 sm:mb-2" data-aos="fade-down"
-                    data-aos-duration="400">
-                    Nos Services
-                </h2>
-
-                <p class="text-3xl sm:text-xl md:text-2xl text-yellow-100 font-lora font-light max-w-3xl mx-auto px-2 sm:px-4"
-                    data-aos="fade-up" data-aos-delay="900" data-aos-duration="500">
-                    Des solutions complètes pour propulser votre communication digitale
-                </p>
-
+                <!-- Fil d'Ariane (Breadcrumb) -->
+                <nav class="flex items-center space-x-2 text-sm md:text-base">
+                    <a href="{{ url('/') }}" class="text-gray-500 hover:text-gray-700 transition-colors">Accueil</a>
+                    <span class="text-gray-400">
+                        <!-- Icône flèche droite -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </span>
+                    <span class="text-[#ef4444]">Services</span>
+                </nav>
             </div>
-
-
         </section>
 
-        <!-- Section Conseils et Stratégie -->
-        <section class="p-8 md:p-12 bg-gray-50" data-aos="fade-right" data-aos-duration="400">
-            <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 items-center">
+        <section class="p-8 md:p-12 bg-white" data-aos="fade-right" data-aos-duration="400">
+            <div
+                class="max-w-8xl mx-auto flex flex-col md:flex-row gap-8 items-center bg-white rounded-2xl  p-4 md:p-6 border border-gray-100">
 
-                <div class="md:w-1/2 w-full overflow-hidden">
+                <div class="md:w-5/12 w-full overflow-hidden rounded-xl">
                     <img src="{{ asset('assets/images/Elvi_16.jpg') }}" alt="Gros plan d'un plateau de jeu d'échecs"
-                        class="w-full h-auto object-cover shadow-xl transition-transform duration-300 hover:scale-110" />
+                        class="w-full h-72 md:h-80 object-cover rounded-xl transition-transform duration-300 hover:scale-110" />
                 </div>
 
-                <div class="md:w-1/2 w-full p-6 bg-white rounded-lg">
+                <div class="md:w-7/12 w-full p-4 md:p-6 bg-white rounded-lg">
 
-                    <div class="flex items-start mb-4">
-                        <div
-                            class="p-3 bg-yellow-500 rounded-lg mr-4 flex-shrink-0 animate-bounce  transition-all duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-[#1E1446] rounded-xl mr-4 flex-shrink-0 transition-all duration-300 shadow-sm">
                             <i class="ph ph-lightbulb text-white text-2xl"></i>
                         </div>
 
-                        <h3 class="text-2xl font-bold text-black mt-1">
-                            Conseil & Stratégie
+                        <h3 class="text-xl md:text-2xl font-bold text-[#1A1A1A]">
+                            Conseil &amp; Stratégie de Communication
                         </h3>
                     </div>
 
-                    <p class="text-[#565252] font-bold font-lora ml-4 mb-6">
-                        Nous élaborons des stratégies de communication sur mesure pour atteindre
-                        vos objectifs business. Audit, positionnement, plan d'action.
+                    <p class="text-[#565252] font-normal leading-relaxed mb-5">
+                        Nous aidons les entreprises à construire une communication cohérente, efficace et alignée sur leurs
+                        objectifs de croissance.
                     </p>
 
-                    <h4 class="text-red-600 font-bold ml-4 font-lora mb-3">
-                        Ce que nous proposons
+                    <h4 class="text-[#B91C1C] font-semibold text-sm md:text-base mb-3">
+                        Ce que nous proposons :
                     </h4>
 
-                    <ul class="space-y-2 ml-4 font-bold mb-8">
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Audit de communication
+                    <ul class="space-y-1.5 text-sm text-[#4B5563] mb-6">
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Audit de communication
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Définition de positionnement
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Élaboration de stratégie de marque
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Plan stratégique
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Plan de communication annuel
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Mesure des performances
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Positionnement et image de marque
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Stratégie de lancement de produits
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Accompagnement en communication
+                            institutionnelle
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Conseil en communication de crise
                         </li>
                     </ul>
 
                     <a href="{{ route('contact') }}"
-                        class="inline-flex items-center ml-4 justify-center bg-[#CA161A] hover:bg-red-800 text-white 
-                              font-bold py-3 px-8 rounded-md transition duration-300 hover:scale-105 transform shadow-md hover:shadow-lg">
+                        class="inline-flex items-center justify-center bg-[#9E1B1E] hover:bg-[#7F1416] text-white 
+                              font-semibold text-sm py-2.5 px-6 rounded-md transition duration-300 hover:scale-105 transform shadow-sm hover:shadow-md">
                         Faire une demande
-                        <span class="ml-2">→</span>
                     </a>
 
                 </div>
@@ -89,115 +96,132 @@
         </section>
 
         <!-- Community managment-->
-        <section id="community" class="p-8 md:p-12 bg-white" data-aos="fade-left" data-aos-duration="400">
-            <div
-                class="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 items-center border-2 border-gray-100 rounded-xl  overflow-hidden">
+        <section id="community" class="p-8 md:p-12 bg-[#FAFAFA]" data-aos="fade-left" data-aos-duration="400">
+            <div class="max-w-8xl mx-auto flex flex-col md:flex-row gap-10 items-center">
 
-                <div class="md:w-1/2 w-full p-6 md:p-10">
+                <div class="md:w-1/2 w-full p-2 md:p-4">
 
-                    <div class="flex items-start mb-4">
-                        <div
-                            class="p-3 bg-blue-500 rounded-lg mr-4 flex-shrink-0 animate-bounce transition-all duration-300">
+                    <div class="flex items-center mb-5">
+                        <div class="p-3 bg-[#3F37C9] rounded-xl mr-4 flex-shrink-0 transition-all duration-300">
                             <i class="ph ph-users text-white text-2xl"></i>
                         </div>
 
-                        <h3 class="text-xl font-bold text-black mt-1">
+                        <h3 class="text-xl md:text-2xl font-bold text-[#1A1A1A]">
                             Community Management
                         </h3>
                     </div>
 
-                    <p class="text-[#565252] font-bold font-lora ml-17 mb-6">
-                        Gestion professionnelle de vos réseaux sociaux pour développer votre communauté
-                        et renforcer votre image de marque.
+                    <p class="text-[#565252] font-normal leading-relaxed mb-5">
+                        Nous développons et animons votre présence sur les réseaux sociaux afin d'engager votre communauté
+                        et renforcer votre visibilité.
                     </p>
 
-                    <h4 class="text-red-700 font-bold ml-17 mb-3">
-                        Ce que nous proposons
+                    <h4 class="text-[#B91C1C] font-semibold text-sm md:text-base mb-3">
+                        Ce que nous proposons :
                     </h4>
 
-                    <ul class="space-y-2 ml-17 font-bold mb-8">
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Création de contenu
+                    <ul class="space-y-1.5 text-sm text-[#4B5563] mb-7">
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Gestion des réseaux sociaux
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Animation quotidienne
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Création de calendriers éditoriaux
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Gestion de la e-réputation
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Rédaction de contenus engageants
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Reporting mensuel
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Création de visuels pour les réseaux
+                            sociaux
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Animation de communauté
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Modération des commentaires et
+                            messages
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Reporting et analyse des performances
                         </li>
                     </ul>
 
-                    <a
-                        href="{{ route('contact') }}"class="inline-flex items-center justify-center ml-17 bg-red-700 hover:bg-red-800 text-white
-                                                  font-semibold py-3 px-6 rounded-md transition duration-300 hover:scale-105 transform shadow-md hover:shadow-lg">
+                    <a href="{{ route('contact') }}"
+                        class="inline-flex items-center justify-center bg-[#9E1B1E] hover:bg-[#7F1416] text-white
+                                                      font-semibold text-sm py-2.5 px-6 rounded-md transition duration-300 hover:scale-105 transform">
                         Faire une demande
-                        <span class="ml-2">→</span>
                     </a>
 
                 </div>
 
-                <div class="md:w-1/2 w-full overflow-hidden">
+                <div class="md:w-1/2 w-full overflow-hidden rounded-2xl">
                     <img src="{{ asset('assets/images/Elvi_14.jpeg') }}"
                         alt="Tableau de stratégie avec le mo PLAN au centre"
-                        class="w-full h-full object-cover md:rounded-none rounded-b-xl transition-transform duration-300 hover:scale-110" />
+                        class="w-full h-80 md:h-96 object-cover rounded-2xl transition-transform duration-300 hover:scale-110" />
                 </div>
             </div>
         </section>
 
         <!-- Publicité digitale-->
-        <section id="pub" class="p-8 md:p-12 bg-gray-50" data-aos="fade-right" data-aos-duration="400">
-            <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 items-center">
+        <section class="p-8 md:p-12 bg-white" data-aos="fade-right" data-aos-duration="400">
+            <div
+                class="max-w-8xl mx-auto flex flex-col md:flex-row gap-8 items-center bg-white rounded-2xl  p-4 md:p-6 border border-gray-100">
 
-                <div class="md:w-1/2 w-full overflow-hidden">
+                <div class="md:w-5/12 w-full overflow-hidden rounded-xl">
                     <img src="{{ asset('assets/images/Elvi_17.jpg') }}" alt="Gros plan d'un plateau de jeu d'échecs"
-                        class="w-full h-auto object-cover shadow-xl transition-transform duration-300 hover:scale-110" />
+                        class="w-full h-72 md:h-80 object-cover rounded-xl transition-transform duration-300 hover:scale-110" />
                 </div>
 
-                <div class="md:w-1/2 w-full p-6   bg-white rounded-lg ">
+                <div class="md:w-7/12 w-full p-4 md:p-6 bg-white rounded-lg">
 
-                    <div class="flex items-start mb-4">
-                        <div
-                            class="p-3 bg-amber-500 rounded-lg mr-4 flex-shrink-0 animate-bounce transition-all duration-300">
-                            <i class="ph ph-megaphone text-white text-2xl"></i>
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-[#1E1446] rounded-xl mr-4 flex-shrink-0 transition-all duration-300 shadow-sm">
+                            <i class="ph ph-lightbulb text-white text-2xl"></i>
                         </div>
 
-                        <h3 class="text-2xl font-bold text-black mt-1">
-                            Publicité digitale
+                        <h3 class="text-xl md:text-2xl font-bold text-[#1A1A1A]">
+                            Publicité Digitale
                         </h3>
                     </div>
 
-                    <p class="text-[#565252] font-bold font-lora ml-17 mb-6">
-                        Campagnes publicitaires ciblées sur Facebook, Instagram, Google Ads et Linkedln pour maximiser
-                        votre ROI.
+                    <p class="text-[#565252] font-normal leading-relaxed mb-5">
+                        Nous mettons en place des campagnes publicitaires ciblées pour attirer de nouveaux clients et
+                        maximiser votre retour sur investissement.
                     </p>
 
-                    <h4 class="text-red-600 ml-17 font-bold mb-3">
-                        Ce que nous proposons
+                    <h4 class="text-[#B91C1C] font-semibold text-sm md:text-base mb-3">
+                        Ce que nous proposons :
                     </h4>
 
-                    <ul class="space-y-2 font-bold font-lora ml-17 mb-8">
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Facebook & Instagram Ads
+                    <ul class="space-y-1.5 text-sm text-[#4B5563] mb-6">
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Campagnes Facebook Ads
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Google Ads
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Campagnes Instagram Ads
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Linkedln Ads
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Campagnes Google Ads
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Remarketing
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Remarketing publicitaire
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Génération de prospects (leads)
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Optimisation des campagnes
+                            institutionnelle
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Analyse et suivi des performances
                         </li>
                     </ul>
 
                     <a href="{{ route('contact') }}"
-                        class="inline-flex items-center ml-17 justify-center bg-red-700 hover:bg-red-800 text-white 
-                              font-semibold py-3 px-6 rounded-md transition duration-300 hover:scale-105 transform shadow-md hover:shadow-lg">
+                        class="inline-flex items-center justify-center bg-[#9E1B1E] hover:bg-[#7F1416] text-white 
+                              font-semibold text-sm py-2.5 px-6 rounded-md transition duration-300 hover:scale-105 transform shadow-sm hover:shadow-md">
                         Faire une demande
-                        <span class="ml-2">→</span>
                     </a>
 
                 </div>
@@ -205,115 +229,129 @@
         </section>
 
         <!-- Graphisme et identité visuelle-->
-        <section id="design" class="p-8 md:p-12 bg-white" data-aos="fade-left" data-aos-duration="400">
-            <div
-                class="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 items-center border-2 border-gray-100 rounded-xl  overflow-hidden">
+        <section id="design" class="p-8 md:p-12 bg-[#FAFAFA]" data-aos="fade-left" data-aos-duration="400">
+            <div class="max-w-8xl mx-auto flex flex-col md:flex-row gap-10 items-center">
 
-                <div class="md:w-1/2 w-full p-6 md:p-10">
+                <div class="md:w-1/2 w-full p-2 md:p-4">
 
-                    <div class="flex items-start mb-4">
-                        <div
-                            class="p-3 bg-purple-500 rounded-lg mr-4 flex-shrink-0 animate-bounce transition-all duration-300">
+                    <div class="flex items-center mb-5">
+                        <div class="p-3 bg-[#7C3AED] rounded-xl mr-4 flex-shrink-0 transition-all duration-300">
                             <i class="ph ph-palette text-white text-2xl"></i>
                         </div>
 
-                        <h3 class="text-xl font-bold text-black mt-1">
-                            Graphisme et identité visuelle
+                        <h3 class="text-xl md:text-2xl font-bold text-[#1A1A1A]">
+                            Graphisme &amp; Identité Visuelle
                         </h3>
                     </div>
 
-                    <p class="text-[#565252] font-bold font-lora ml-17 mb-6">
-                        Création d’identités visuelles uniques et percutantes : logos, chartes graphiques, supports
-                        print et digitaux.
+                    <p class="text-[#565252] font-normal leading-relaxed mb-5">
+                        Nous concevons des identités visuelles fortes qui reflètent les valeurs et la personnalité de votre
+                        marque.
                     </p>
 
-                    <h4 class="text-red-700 font-bold ml-17 mb-3">
-                        Ce que nous proposons
+                    <h4 class="text-[#B91C1C] font-semibold text-sm md:text-base mb-3">
+                        Ce que nous proposons :
                     </h4>
 
-                    <ul class="space-y-2 ml-17 font-bold mb-8">
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Création de logo
+                    <ul class="space-y-1.5 text-sm text-[#4B5563] mb-7">
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Création de logo
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span>Charte graphique
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Charte graphique
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Support print
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Cartes de visite
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Design digital
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Flyers et affiches publicitaires
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Brochures et catalogues
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Supports de communication
+                            institutionnelle
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Design pour réseaux sociaux
                         </li>
                     </ul>
 
                     <a href="{{ route('contact') }}"
-                        class="inline-flex items-center justify-center ml-17 bg-red-700 hover:bg-red-800 text-white 
-                              font-semibold py-3 px-6 rounded-md transition duration-300 hover:scale-105 transform shadow-md hover:shadow-lg">
+                        class="inline-flex items-center justify-center bg-[#9E1B1E] hover:bg-[#7F1416] text-white 
+                              font-semibold text-sm py-2.5 px-6 rounded-md transition duration-300 hover:scale-105 transform">
                         Faire une demande
-                        <span class="ml-2">→</span>
                     </a>
 
                 </div>
 
-                <div class="md:w-1/2 w-full overflow-hidden">
+                <div class="md:w-1/2 w-full overflow-hidden rounded-2xl">
                     <img src="{{ asset('assets/images/Elvi_48.jpeg') }}"
                         alt="Tableau de stratégie avec le mot PLAN au centre"
-                        class="w-full h-full object-cover md:rounded-none rounded-b-xl transition-transform duration-300 hover:scale-110" />
+                        class="w-full h-80 md:h-96 object-cover rounded-2xl transition-transform duration-300 hover:scale-110" />
                 </div>
             </div>
         </section>
 
         <!-- Creation de site web -->
-        <section id="web" class="p-8 md:p-12 bg-gray-50" data-aos="fade-right" data-aos-duration="400">
-            <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 items-center">
+        <section id="web" class="p-8 md:p-12 bg-white" data-aos="fade-right" data-aos-duration="400">
+            <div
+                class="max-w-8xl mx-auto flex flex-col md:flex-row gap-8 items-center bg-white rounded-2xl  p-4 md:p-6 border border-gray-100">
 
-                <div class="md:w-1/2 w-full overflow-hidden">
+                <div class="md:w-5/12 w-full overflow-hidden rounded-xl">
                     <img src="{{ asset('assets/images/Elvi_07.jpg') }}" alt="Gros plan d'un plateau de jeu d'échecs"
-                        class="w-full h-auto object-cover shadow-xl transition-transform duration-300 hover:scale-110" />
+                        class="w-full h-72 md:h-80 object-cover rounded-xl transition-transform duration-300 hover:scale-110" />
                 </div>
 
-                <div class="md:w-1/2 w-full p-6   bg-white rounded-lg ">
+                <div class="md:w-7/12 w-full p-4 md:p-6 bg-white rounded-lg">
 
-                    <div class="flex items-start mb-4">
-                        <div
-                            class="p-3 bg-lime-600 rounded-lg mr-4 flex-shrink-0 animate-bounce transition-all duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-[#1D4ED8] rounded-xl mr-4 flex-shrink-0 transition-all duration-300 shadow-sm">
                             <i class="ph ph-laptop text-white text-2xl"></i>
                         </div>
 
-                        <h3 class="text-2xl font-bold text-black mt-1">
-                            Creation de site web
+                        <h3 class="text-xl md:text-2xl font-bold text-[#1A1A1A]">
+                            Création de Sites Web
                         </h3>
                     </div>
 
-                    <p class="text-[#565252] font-bold font-lora ml-17 mb-6">
-                        Site web modernes, responsifs et optimisés SEO.Du site vitrine à l’e-commerce, nous créons des
-                        expériences digitales performantes.
+                    <p class="text-[#565252] font-normal leading-relaxed mb-5">
+                        Nous concevons des sites web modernes, performants et adaptés aux besoins de votre activité.
                     </p>
 
-                    <h4 class="text-red-600 ml-17 font-bold mb-3">
-                        Ce que nous proposons
+                    <h4 class="text-[#B91C1C] font-semibold text-sm md:text-base mb-3">
+                        Ce que nous proposons :
                     </h4>
 
-                    <ul class="space-y-2 font-bold font-lora ml-17 mb-8">
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Site vitrine
+                    <ul class="space-y-1.5 text-sm text-[#4B5563] mb-6">
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Site vitrine professionnel
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> E-commerce
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Site e-commerce
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Application Web
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Landing pages
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Optimisation SEO
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Refonte de site web
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Design UX/UI
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Optimisation mobile (responsive)
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Maintenance et mises à jour
                         </li>
                     </ul>
 
                     <a href="{{ route('contact') }}"
-                        class="inline-flex items-center ml-17 justify-center bg-red-700 hover:bg-red-800 text-white 
-                              font-semibold py-3 px-6 rounded-md transition duration-300 hover:scale-105 transform shadow-md hover:shadow-lg">
+                        class="inline-flex items-center justify-center bg-[#9E1B1E] hover:bg-[#7F1416] text-white 
+                              font-semibold text-sm py-2.5 px-6 rounded-md transition duration-300 hover:scale-105 transform shadow-sm hover:shadow-md">
                         Faire une demande
-                        <span class="ml-2">→</span>
                     </a>
 
                 </div>
@@ -321,115 +359,129 @@
         </section>
 
         <!-- Formations -->
-        <section class="p-8 md:p-12 bg-white" data-aos="fade-left" data-aos-duration="400">
-            <div
-                class="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 items-center border-2 border-gray-100 rounded-xl  overflow-hidden">
+        <section class="p-8 md:p-12 bg-[#FAFAFA]" data-aos="fade-left" data-aos-duration="400">
+            <div class="max-w-8xl mx-auto flex flex-col md:flex-row gap-10 items-center">
 
-                <div class="md:w-1/2 w-full p-6 md:p-10">
+                <div class="md:w-1/2 w-full p-2 md:p-4">
 
-                    <div class="flex items-start mb-4">
-                        <div
-                            class="p-3 bg-green-800 rounded-lg mr-4 flex-shrink-0 animate-bounce  transition-all duration-300">
+                    <div class="flex items-center mb-5">
+                        <div class="p-3 bg-[#1E1B2E] rounded-xl mr-4 flex-shrink-0 transition-all duration-300">
                             <i class="ph ph-graduation-cap text-white text-2xl"></i>
                         </div>
 
-                        <h3 class="text-xl font-bold text-black mt-1">
+                        <h3 class="text-xl md:text-2xl font-bold text-[#1A1A1A]">
                             Formations
                         </h3>
                     </div>
 
-                    <p class="text-[#565252] font-bold font-lora ml-17 mb-6">
-                        Formations sur mesure pour monter en compétences sur les outils digitaux et les stratégies de
-                        communication.
+                    <p class="text-[#565252] font-normal leading-relaxed mb-5">
+                        Nous accompagnons les particuliers et les entreprises dans le développement de compétences digitales
+                        et professionnelles.
                     </p>
 
-                    <h4 class="text-red-700 font-bold ml-17 mb-3">
-                        Ce que nous proposons
+                    <h4 class="text-[#B91C1C] font-semibold text-sm md:text-base mb-3">
+                        Ce que nous proposons :
                     </h4>
 
-                    <ul class="space-y-2 ml-17 font-bold mb-8">
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Réseaux sociaux
+                    <ul class="space-y-1.5 text-sm text-[#4B5563] mb-7">
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Formation en communication digitale
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Marketing digital
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Formation en community management
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Outils Adobe
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Formation en marketing digital
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Stratégie de contenu
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Formation en graphisme
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Formation en création de contenu
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Ateliers pratiques et coaching
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Accompagnement professionnel
                         </li>
                     </ul>
 
                     <a href="{{ route('contact') }}"
-                        class="inline-flex items-center justify-center ml-17 bg-red-700 hover:bg-red-800 text-white 
-                              font-semibold py-3 px-6 rounded-md transition duration-300 hover:scale-105 transform shadow-md hover:shadow-lg">
+                        class="inline-flex items-center justify-center bg-[#9E1B1E] hover:bg-[#7F1416] text-white 
+                              font-semibold text-sm py-2.5 px-6 rounded-md transition duration-300 hover:scale-105 transform">
                         Faire une demande
-                        <span class="ml-2">→</span>
                     </a>
 
                 </div>
 
-                <div class="md:w-1/2 w-full overflow-hidden">
+                <div class="md:w-1/2 w-full overflow-hidden rounded-2xl">
                     <img src="{{ asset('assets/images/Elvi_11.jpeg') }}"
                         alt="Tableau de stratégie avec le mot PLAN au centre"
-                        class="w-full h-full object-cover md:rounded-none rounded-b-xl transition-transform duration-300 hover:scale-110" />
+                        class="w-full h-80 md:h-96 object-cover rounded-2xl transition-transform duration-300 hover:scale-110" />
                 </div>
             </div>
         </section>
 
         <!-- Evènementiel -->
-        <section id="event" class="p-8 md:p-12 bg-gray-50" data-aos="fade-right" data-aos-duration="500">
-            <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 items-center">
+        <section id="event" class="p-8 md:p-12 " data-aos="fade-right" data-aos-duration="500">
+            <div
+                class="max-w-8xl mx-auto flex flex-col md:flex-row gap-8 items-center bg-white rounded-2xl  p-4 md:p-6 border border-gray-100">
 
-                <div class="md:w-1/2 w-full overflow-hidden">
+                <div class="md:w-5/12 w-full overflow-hidden rounded-xl">
                     <img src="{{ asset('assets/images/Elvi_8.jpg') }}" alt="Gros plan d'un plateau de jeu d'échecs"
-                        class="w-full h-auto object-cover shadow-xl transition-transform duration-300 hover:scale-110" />
+                        class="w-full h-72 md:h-80 object-cover rounded-xl transition-transform duration-300 hover:scale-110" />
                 </div>
 
-                <div class="md:w-1/2 w-full p-6   bg-white rounded-lg ">
+                <div class="md:w-7/12 w-full p-4 md:p-6 bg-white rounded-lg">
 
-                    <div class="flex items-start mb-4">
-                        <div
-                            class="p-3 bg-amber-800 rounded-lg mr-4 flex-shrink-0 animate-bounce transition-all duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-[#F59E0B] rounded-xl mr-4 flex-shrink-0 transition-all duration-300 shadow-sm">
                             <i class="ph ph-smiley text-white text-2xl"></i>
                         </div>
 
-                        <h3 class="text-2xl font-bold text-black mt-1">
-                            Evènementiel
+                        <h3 class="text-xl md:text-2xl font-bold text-[#1A1A1A]">
+                            Événementiel
                         </h3>
                     </div>
 
-                    <p class="text-[#565252] font-bold font-lora ml-17 mb-6">
-                        Conception et organisation d’evènements corporate : séminaires, lancement de produits, salons
-                        professionnels.
+                    <p class="text-[#565252] font-normal leading-relaxed mb-5">
+                        Nous concevons et organisons des événements professionnels qui renforcent la visibilité et l'image
+                        de votre organisation.
                     </p>
 
-                    <h4 class="text-red-600 ml-17 font-bold mb-3">
-                        Ce que nous proposons
+                    <h4 class="text-[#B91C1C] font-semibold text-sm md:text-base mb-3">
+                        Ce que nous proposons :
                     </h4>
 
-                    <ul class="space-y-2 font-bold font-lora ml-17 mb-8">
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Conception d’evènements
+                    <ul class="space-y-1.5 text-sm text-[#4B5563] mb-6">
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Organisation de conférences
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Gestion logistique
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Lancement de produits
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Communication évènementielle
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Événements d'entreprise
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Animation & Modération
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Séminaires et ateliers
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Gestion logistique
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Couverture média et communication
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Coordination des prestataires
                         </li>
                     </ul>
 
                     <a href="{{ route('contact') }}"
-                        class="inline-flex items-center ml-17 justify-center bg-red-700 hover:bg-red-800 text-white 
-                              font-semibold py-3 px-6 rounded-md transition duration-300 hover:scale-105 transform shadow-md hover:shadow-lg">
+                        class="inline-flex items-center justify-center bg-[#9E1B1E] hover:bg-[#7F1416] text-white 
+                              font-semibold text-sm py-2.5 px-6 rounded-md transition duration-300 hover:scale-105 transform shadow-sm hover:shadow-md">
                         Faire une demande
-                        <span class="ml-2">→</span>
                     </a>
 
                 </div>
@@ -437,94 +489,71 @@
         </section>
 
         <!-- Recrutement-->
-        <section class="p-8 md:p-12 bg-white" data-aos="fade-left" data-aos-duration="400">
-            <div
-                class="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 items-center border-2 border-gray-100 rounded-xl  overflow-hidden">
+        <section class="p-8 md:p-12 bg-[#FAFAFA]" data-aos="fade-left" data-aos-duration="400">
+            <div class="max-w-8xl mx-auto flex flex-col md:flex-row gap-10 items-center">
 
-                <div class="md:w-1/2 w-full p-6 md:p-10">
+                <div class="md:w-1/2 w-full p-2 md:p-4">
 
-                    <div class="flex items-start mb-4">
-                        <div class="p-3 bg-black rounded-lg mr-4 flex-shrink-0 animate-bounce transition-all duration-300">
+                    <div class="flex items-center mb-5">
+                        <div class="p-3 bg-[#0284C7] rounded-xl mr-4 flex-shrink-0 transition-all duration-300">
                             <i class="ph ph-briefcase text-white text-2xl"></i>
                         </div>
 
-                        <h3 class="text-xl font-bold text-black mt-1">
+                        <h3 class="text-xl md:text-2xl font-bold text-[#1A1A1A]">
                             Recrutement
                         </h3>
                     </div>
 
-                    <p class="text-[#565252] font-bold font-lora ml-17 mb-6">
-                        Accompagnements dans le recrutement de talents en communication et marketing digital pour
-                        renforcer vos équipes.
+                    <p class="text-[#565252] font-normal leading-relaxed mb-5">
+                        Nous aidons les entreprises à identifier et recruter les talents adaptés à leurs besoins.
                     </p>
 
-                    <h4 class="text-red-700 font-bold ml-17 mb-3">
-                        Ce que nous proposons
+                    <h4 class="text-[#B91C1C] font-semibold text-sm md:text-base mb-3">
+                        Ce que nous proposons :
                     </h4>
 
-                    <ul class="space-y-2 ml-17 font-bold mb-8">
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Définition de profil
+                    <ul class="space-y-1.5 text-sm text-[#4B5563] mb-7">
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Diffusion d'offres d'emploi
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Recherche de candidats
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Recherche et présélection de
+                            candidats
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span>Présélection et entretiens
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Entretiens de recrutement
                         </li>
-                        <li class="flex items-start text-[#565252]">
-                            <span class="text-yellow-600 mr-2 mt-1 flex-shrink-0">→</span> Accompagnement à
-                            l’intégration
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Évaluation des compétences
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Recrutement de profils digitaux
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Accompagnement RH
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-[#9CA3AF] mr-2.5 flex-shrink-0">·</span> Conseil en gestion des talents
                         </li>
                     </ul>
 
                     <a href="{{ route('contact') }}"
-                        class="inline-flex items-center justify-center ml-17 bg-red-700 hover:bg-red-800 text-white 
-                              font-semibold py-3 px-6 rounded-md transition duration-300 hover:scale-105 transform shadow-md hover:shadow-lg">
+                        class="inline-flex items-center justify-center bg-[#9E1B1E] hover:bg-[#7F1416] text-white 
+                              font-semibold text-sm py-2.5 px-6 rounded-md transition duration-300 hover:scale-105 transform">
                         Faire une demande
-                        <span class="ml-2">→</span>
                     </a>
 
                 </div>
 
-                <div class="md:w-1/2 w-full overflow-hidden">
+                <div class="md:w-1/2 w-full overflow-hidden rounded-2xl">
                     <img src="{{ asset('assets/images/Elvi_12.jpg') }}"
                         alt="Tableau de stratégie avec le mot PLAN au centre"
-                        class="w-full h-full object-cover md:rounded-none rounded-b-xl transition-transform duration-300 hover:scale-110" />
+                        class="w-full h-80 md:h-96 object-cover rounded-2xl transition-transform duration-300 hover:scale-110" />
                 </div>
             </div>
         </section>
 
-        <!-- CTA -->
-        <section class="bg-black py-16 md:py-24 text-white">
-            <div class="max-w-4xl mx-auto text-center px-6" data-aos="zoom-in">
-
-                <h2 class="text-3xl sm:text-3xl md:text-4xl font-black mb-6 tracking-tight">
-                    Vous avez un projet en tête ?
-                </h2>
-
-                <p class="text-lg md:text-xl mb-10 text-gray-400 font-medium max-w-2xl mx-auto leading-relaxed">
-                    Discutons ensemble de vos besoins et trouvons la solution adaptée pour propulser votre entreprise.
-                </p>
-
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
-
-                    <a href="{{ route('contact') }}"
-                        class="bg-[#CA161A] text-white font-bold py-4 px-10 rounded-xl hover:bg-red-700 transition-all duration-300 w-full sm:w-auto flex items-center justify-center space-x-3 text-lg  transform">
-                        <span>Faire une demande gratuite</span>
-                        <i class="ph ph-arrow-right font-bold"></i>
-                    </a>
-
-                    <a href="{{ route('portfolio') }}"
-                        class="border-2 border-white/30 text-white font-bold py-4 px-10 rounded-xl hover:bg-white hover:text-black hover:border-white transition-all duration-300 w-full sm:w-auto text-lg hover:scale-105 transform">
-                        Nos réalisations
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
-
+ 
 
 
     </main>

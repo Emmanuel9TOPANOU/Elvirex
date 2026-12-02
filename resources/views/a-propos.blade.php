@@ -6,187 +6,101 @@
 
     <main class="mt-24">
 
-<section class="relative h-[70vh] md:h-[80vh] lg:h-[85vh] bg-cover bg-center text-white flex items-center justify-center p-4 overflow-hidden"
-         style="background-image: url('{{ asset('assets/images/Elvi_47.jpeg') }}');">
+        <section class="bg-[#F8F9FC] py-16 md:py-24 lg:py-32">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Titre -->
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-[#111827] font-sans tracking-tight mb-4">
+                    À Propos
+                </h1>
 
-    <div class="absolute inset-0 bg-black/75"></div>
-
-    <div class="relative z-10 text-center px-4">
-        
-        <div class="flex flex-col items-center mb-4" data-aos="fade-down" data-aos-delay="200">
-            <span class="font-semibold text-4xl md:text-5xl lg:text-6xl">
-                À propos de nous
-            </span>
-        </div>
-
-        <h2 class="text-lg md:text-xl lg:text-2xl text-yellow-100 font-base max-w-2xl mx-auto leading-relaxed" 
-            data-aos="fade-up" data-aos-delay="300">
-            Notre agence vous offre des services de communication digitale de haute qualité pour propulser votre image.
-        </h2>
-
-    </div>
-</section>
-
-        <!-- Contenu principal -->
+                <!-- Fil d'Ariane (Breadcrumb) -->
+                <nav class="flex items-center space-x-2 text-sm md:text-base">
+                    <a href="{{ url('/') }}" class="text-gray-500 hover:text-gray-700 transition-colors">Accueil</a>
+                    <span class="text-gray-400">
+                        <!-- Icône flèche droite -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </span>
+                    <span class="text-[#ef4444]">À Propos</span>
+                </nav>
+            </div>
+        </section>
 
         <!-- Section Qui sommes-nous ? -->
-        <section class="py-16 md:py-24 bg-gray-50 overflow-hidden">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <section class="py-16 md:py-24 bg-white overflow-hidden">
+            <div class="max-w-8xl mx-auto px-6 lg:px-8">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
 
                     <div class="space-y-6" data-aos="fade-right">
-                        <div class="inline-block">
-                            <h2 class="text-3xl md:text-4xl font-black text-black mb-2">
-                                Qui <span class="text-red-600">sommes-nous</span> ?
-                            </h2>
-                            <div class="w-12 h-1 bg-red-600 rounded-full"></div>
+                        <div class="text-xs font-semibold tracking-widest uppercase text-[#E5B420] flex items-center gap-2">
+                            <span>—</span>
+                            <span>EN SAVOIR PLUS</span>
+                            <span>—</span>
                         </div>
 
-                        <div class="space-y-4 text-gray-800 text-base md:text-lg leading-relaxed font-medium">
-                            <p>
-                                <strong class="text-[#CA161A] font-bold">ELVIREX COMMUNICATION</strong> est une agence de
-                                communication digitale créée en 2015 avec une mission claire :
-                                aider les entreprises à se démarquer dans un monde digital en constante évolution.
-                            </p>
+                        <h2 class="text-3xl md:text-4xl font-bold text-[#1A1A1A] leading-tight">
+                            Donner du pouvoir à votre marque dans l'univers numérique
+                        </h2>
 
-                            <p>
-                                Notre équipe de passionnés combine créativité, expertise
-                                technique et vision stratégique pour créer des expériences digitales mémorables
-                                qui génèrent des résultats concrets.
-                            </p>
+                        <p class="text-[#6B7280] text-sm md:text-base leading-relaxed">
+                            Plus qu'une agence de communication, nous sommes un partenaire de croissance qui aide les
+                            entreprises à renforcer leur présence, valoriser leur image et atteindre leurs objectifs.
+                        </p>
 
-                            <p>
-                                Avec plus de 10 ans d'expérience et plus de 150 clients satisfaits, nous sommes fiers d'être
-                                devenus un acteur majeur de la communication digitale.
-                            </p>
+                        <div class="space-y-5 pt-2">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-[#CA161A] border border-red-200 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="ph ph-target text-base"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold text-[#1A1A1A] mb-1">
+                                        Notre mission
+                                    </h3>
+                                    <p class="text-[#6B7280] text-sm leading-relaxed">
+                                        Accompagner les entreprises, institutions et entrepreneurs dans la valorisation de
+                                        leur image grâce à des solutions de communication créatives. Nous les aidons à
+                                        renforcer leur visibilité, leur crédibilité et leur croissance.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-[#CA161A] border border-red-200 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="ph ph-binoculars text-base"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold text-[#1A1A1A] mb-1">
+                                        Notre vision
+                                    </h3>
+                                    <p class="text-[#6B7280] text-sm leading-relaxed">
+                                        Devenir une référence incontournable de la communication et du digital en Afrique.
+                                        Nous ambitionnons de bâtir des marques fortes, innovantes et durables capables de
+                                        rayonner dans l'univers numérique.
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="pt-4">
-                            <a href="{{ url('/contact') }}" 
-                                class="inline-flex items-center justify-center px-8 py-4 bg-[#CA161A] text-white text-base font-bold rounded-xl shadow-lg shadow-red-900/20 hover:bg-red-800 transition-all duration-300 transform hover:scale-105">
+                        <div class="pt-2">
+                            <a href="{{ url('/contact') }}"
+                                class="inline-flex items-center justify-center px-6 py-3 bg-[#9E1B1E] text-white text-sm font-semibold rounded-md hover:bg-[#7F1416] transition-all duration-300 transform hover:scale-105">
                                 Travaillons ensemble
-                                <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                                 </svg>
                             </a>
                         </div>
                     </div>
 
                     <div class="relative" data-aos="fade-left">
-                        <div class="absolute -top-4 -left-4 w-24 h-24 bg-yellow-500/10 rounded-full -z-10"></div>
-                        <img src="{{ asset('assets/images/Elvi_04.jpg') }}" 
-                            alt="Équipe de l'agence ELVIREX en réunion"
-                            class="w-full h-auto object-cover rounded-2xl shadow-2xl" />
-                        <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-red-600/5 rounded-full -z-10"></div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Section state -->
-        <section class="w-full">
-            <div class="bg-gradient-to-r from-[#CA161A] to-[#E5B420] py-16 md:py-24">
-                <div class="max-w-7xl mx-auto px-6 lg:px-8">
-                    
-                    <div class="text-center mb-16" data-aos="fade-up">
-                        <h2 class="text-white text-3xl md:text-4xl font-bold mb-4">
-                            Notre expertise en quelques chiffres
-                        </h2>
-                        <div class="w-16 h-1 bg-white/40 mx-auto rounded-full"></div>
-                    </div>
-
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-4 text-white text-center">
-
-                        <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="100">
-                            <div class="flex items-baseline">
-                                <p class="text-4xl md:text-5xl font-bold mb-1 counter" data-target="150">0</p>
-                                <span class="text-xl font-medium ml-1">+</span>
-                            </div>
-                            <p class="text-xs md:text-sm font-semibold uppercase tracking-widest opacity-80">Clients satisfaits</p>
-                        </div>
-
-                        <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="200">
-                            <div class="flex items-baseline">
-                                <p class="text-4xl md:text-5xl font-bold mb-1 counter" data-target="300">0</p>
-                                <span class="text-xl font-medium ml-1">+</span>
-                            </div>
-                            <p class="text-xs md:text-sm font-semibold uppercase tracking-widest opacity-80">Projets réalisés</p>
-                        </div>
-
-                        <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="300">
-                            <div class="flex items-baseline">
-                                <p class="text-4xl md:text-5xl font-bold mb-1 counter" data-target="10">0</p>
-                                <span class="text-xl font-medium ml-1">ans</span>
-                            </div>
-                            <p class="text-xs md:text-sm font-semibold uppercase tracking-widest opacity-80">D'expérience</p>
-                        </div>
-
-                        <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="400">
-                            <div class="flex items-baseline">
-                                <p class="text-4xl md:text-5xl font-bold mb-1 counter" data-target="98">0</p>
-                                <span class="text-xl font-medium ml-1">%</span>
-                            </div>
-                            <p class="text-xs md:text-sm font-semibold uppercase tracking-widest opacity-80">Satisfaction</p>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section Notre vision et mission -->
-        <section class="py-16 md:py-24 bg-[#f1f2f2] overflow-hidden">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8">
-
-                <div class="text-center mb-16" data-aos="fade-up">
-                    <h2 class="text-3xl md:text-4xl font-bold text-black mb-4">
-                        Nos fondations & <span class="text-yellow-600">ambitions</span>
-                    </h2>
-                    <div class="w-16 h-1 bg-red-600 mx-auto rounded-full"></div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-
-                    <div data-aos="fade-right" 
-                        class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                        <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-6">
-
-                            <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-[#CA161A] to-[#8a0f12] shadow-lg shadow-red-900/20 flex items-center justify-center">
-                                <i class="ph ph-eye text-white text-3xl"></i>
-                            </div>
-
-                            <div class="flex-1">
-                                <h3 class="text-xl font-bold text-black mb-3 uppercase tracking-tight">
-                                    Notre Vision
-                                </h3>
-                                <p class="text-gray-700 leading-relaxed font-medium">
-                                    Devenir la référence en communication digitale en proposant des solutions
-                                    innovantes qui transforment la manière dont les entreprises communiquent avec leur
-                                    audience. Nous croyons en un digital <span class="text-[#CA161A]">humain, créatif et performant</span>.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div data-aos="fade-left"
-                        class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                        <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-6">
-
-                          <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-[#CA161A] to-[#9b1114] shadow-lg shadow-red-600/20 flex items-center justify-center">
-                                <i class="ph ph-target text-white text-3xl"></i>
-                            </div>
-
-                            <div class="flex-1">
-                                <h3 class="text-xl font-bold text-black mb-3 uppercase tracking-tight">
-                                    Notre Mission
-                                </h3>
-                                <p class="text-gray-700 leading-relaxed font-medium">
-                                    Accompagner les entreprises dans leur transformation digitale en leur offrant des
-                                    solutions créatives et mesurables. Nous nous engageons à
-                                    faire gagner du temps à nos clients tout en <span class="text-[#CA161A]">maximisant l'impact</span> de leur communication.
-                                </p>
-                            </div>
+                        <div class="relative rounded-3xl overflow-hidden bg-white p-2">
+                            <img src="{{ asset('assets/images/Elvi_04.jpg') }}" alt="Équipe de l'agence ELVIREX en réunion"
+                                class="w-full h-auto object-cover rounded-2xl" />
                         </div>
                     </div>
 
@@ -194,115 +108,239 @@
             </div>
         </section>
 
-        <!-- Section Nos valeurs -->
-        <section class="py-16 md:py-24 bg-white" data-aos="fade-up">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <!-- Section state-->
+        <section class="relative bg-[#C8161D] py-16 md:py-20 overflow-hidden text-white" data-aos="fade-up">
+            <!-- Arche semi-circulaire en arrière-plan (Ellipse 10) -->
+            <div aria-hidden="true"
+                class="pointer-events-none absolute left-1/2 -translate-x-1/2 top-8 md:top-10 w-[135%] sm:w-[115%] md:w-[92%] max-w-6xl h-[520px] rounded-t-full bg-[#B5141A]/75">
+            </div>
 
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold text-black mb-4 uppercase tracking-tight">
-                        Nos <span class="text-[#CA161A]">Valeurs</span>
-                    </h2>
-                    <div class="w-16 h-1 bg-[#CA161A] mx-auto rounded-full mb-6"></div>
-                    <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto font-medium">
-                        Des principes qui guident nos actions au quotidien pour votre succès.
-                    </p>
+            <div class="relative z-10 max-w-8xl mx-auto px-6 lg:px-8 text-center">
+                <!-- Sous-titre doré -->
+                <div
+                    class="text-xs font-semibold tracking-widest uppercase text-[#E5B420] flex items-center justify-center gap-3 mb-3">
+                    <span>—</span>
+                    <span>NOTRE REUSSITE</span>
+                    <span>—</span>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Titre principal -->
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-12 md:mb-14">
+                    L'excellence mesurée par les résultats
+                </h2>
 
-                    <div class="group bg-gray-50 p-8 rounded-2xl text-center transition-all duration-300 hover:bg-white hover:shadow-xl hover:-translate-y-2 border border-transparent hover:border-gray-100">
-                        <div class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-[#CA161A] to-[#9b1114] shadow-lg shadow-red-900/20 flex items-center justify-center mb-6 transform group-hover:rotate-6 transition-transform">
-                            <i class="ph ph-medal text-white text-3xl"></i>
+                <!-- Grille des statistiques -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 md:gap-8 max-w-8xl mx-auto">
+                    <div>
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">
+                            50+
                         </div>
-                        <h3 class="text-xl font-bold text-black mb-3">Excellence</h3>
-                        <p class="text-gray-600 text-sm leading-relaxed font-medium">
-                            Nous nous engageons à fournir les services de la plus haute qualité pour garantir votre satisfaction.
+                        <p class="text-sm md:text-base text-white/90 font-normal">
+                            Clients accompagnés
                         </p>
                     </div>
 
-                    <div class="group bg-gray-50 p-8 rounded-2xl text-center transition-all duration-300 hover:bg-white hover:shadow-xl hover:-translate-y-2 border border-transparent hover:border-gray-100">
-                        <div class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-[#CA161A] to-[#9b1114] shadow-lg shadow-red-900/20 flex items-center justify-center mb-6 transform group-hover:rotate-6 transition-transform">
-                            <i class="ph ph-heart text-white text-3xl"></i>
+                    <div>
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">
+                            100+
                         </div>
-                        <h3 class="text-xl font-bold text-black mb-3">Passion</h3>
-                        <p class="text-gray-600 text-sm leading-relaxed font-medium">
-                            Notre passion pour la communication digitale nous pousse à innover constamment pour vous.
+                        <p class="text-sm md:text-base text-white/90 font-normal">
+                            Projets réalisés
                         </p>
                     </div>
 
-                    <div class="group bg-gray-50 p-8 rounded-2xl text-center transition-all duration-300 hover:bg-white hover:shadow-xl hover:-translate-y-2 border border-transparent hover:border-gray-100">
-                        <div class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-[#CA161A] to-[#9b1114] shadow-lg shadow-red-900/20 flex items-center justify-center mb-6 transform group-hover:rotate-6 transition-transform">
-                            <i class="ph ph-users-three text-white text-3xl"></i>
+                    <div>
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">
+                            95%
                         </div>
-                        <h3 class="text-xl font-bold text-black mb-3">Collaboration</h3>
-                        <p class="text-gray-600 text-sm leading-relaxed font-medium">
-                            Nous travaillons main dans la main avec nos clients pour co-créer des solutions sur mesure.
+                        <p class="text-sm md:text-base text-white/90 font-normal">
+                            Taux de satisfaction
                         </p>
                     </div>
+                </div>
+            </div>
+        </section>
 
-                    <div class="group bg-gray-50 p-8 rounded-2xl text-center transition-all duration-300 hover:bg-white hover:shadow-xl hover:-translate-y-2 border border-transparent hover:border-gray-100">
-                        <div class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-[#CA161A] to-[#9b1114] shadow-lg shadow-red-900/20 flex items-center justify-center mb-6 transform group-hover:rotate-6 transition-transform">
-                            <i class="ph ph-chart-line-up text-white text-3xl"></i>
+        <!-- Section Nos Valeurs -->
+        <section class="py-16 md:py-24 bg-white overflow-hidden" data-aos="fade-up" data-aos-duration="400">
+            <div class="max-w-8xl mx-auto px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-center">
+
+                    <!-- Colonne gauche : Image avec encadrement doré (img7.png & img8.png) -->
+                    <div class="relative mx-auto w-full max-w-[580px] px-6 pt-6 pb-5" data-aos="fade-right">
+                        <!-- Cadre contour doré supérieur gauche -->
+                        <img src="{{ asset('assets/images/img8.png') }}" alt="" aria-hidden="true"
+                            class="pointer-events-none absolute top-3 left-3 w-44 h-44 md:w-52 md:h-52 object-contain z-10" />
+
+                        <!-- Accent doré arrondi inférieur droit -->
+                        <img src="{{ asset('assets/images/img7.png') }}" alt="" aria-hidden="true"
+                            class="pointer-events-none absolute bottom-2 right-3 w-32 h-32 md:w-40 md:h-40 object-contain z-10" />
+
+                        <!-- Photo principale -->
+                        <div class="relative z-20 rounded-2xl overflow-hidden">
+                            <img src="{{ asset('assets/images/Elvi_04.jpg') }}"
+                                alt="Équipe d'Elvirex Communication en réunion"
+                                class="w-full h-[360px] sm:h-[390px] md:h-[430px] object-cover rounded-2xl" />
                         </div>
-                        <h3 class="text-xl font-bold text-black mb-3">Performance</h3>
-                        <p class="text-gray-600 text-sm leading-relaxed font-medium">
-                            Des résultats mesurables et un retour sur investissement optimal pour chaque projet engagé.
-                        </p>
+                    </div>
+
+                    <!-- Colonne droite : Valeurs & Engagement -->
+                    <div class="space-y-5" data-aos="fade-left">
+                        <div>
+                            <div
+                                class="text-xs font-semibold tracking-widest uppercase text-[#F5AF00] flex items-center gap-2 mb-3">
+                                <span class="text-[#F5AF00]">—</span>
+                                <span>NOS VALEURS</span>
+                                <span class="text-[#F5AF00]">—</span>
+                            </div>
+
+                            <h2 class="text-3xl md:text-4xl font-bold text-[#1A1A1A] leading-tight mb-3">
+                                Nos valeurs, notre engagement
+                            </h2>
+
+                            <p class="text-[#8A8F98] text-sm md:text-[15px] leading-relaxed max-w-[500px]">
+                                Chez Elvirex Communication, nos valeurs guident chacune de nos actions et renforcent la
+                                confiance de nos clients au quotidien.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4 pt-1">
+                            <!-- Créativité -->
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-[#CA161A] text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="ph ph-lightbulb text-base"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold text-[#1A1A1A] mb-0.5">
+                                        Créativité
+                                    </h3>
+                                    <p class="text-[#6B7280] text-xs md:text-sm leading-relaxed">
+                                        Nous imaginons des idées originales et des solutions sur mesure pour donner vie aux
+                                        ambitions de nos clients.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Innovation -->
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-[#CA161A] text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="ph ph-rocket-launch text-base"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold text-[#1A1A1A] mb-0.5">
+                                        Innovation
+                                    </h3>
+                                    <p class="text-[#6B7280] text-xs md:text-sm leading-relaxed">
+                                        Nous adoptons les meilleures pratiques et les outils performants pour répondre aux
+                                        défis d'un monde en évolution.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Professionnalisme -->
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-[#CA161A] text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="ph ph-briefcase text-base"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold text-[#1A1A1A] mb-0.5">
+                                        Professionnalisme
+                                    </h3>
+                                    <p class="text-[#6B7280] text-xs md:text-sm leading-relaxed">
+                                        Nous nous engageons à fournir un travail rigoureux, fiable et de qualité à chaque
+                                        étape de nos collaborations.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Proximité -->
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-[#CA161A] text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="ph ph-handshake text-base"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold text-[#1A1A1A] mb-0.5">
+                                        Proximité
+                                    </h3>
+                                    <p class="text-[#6B7280] text-xs md:text-sm leading-relaxed">
+                                        Nous construisons des relations durables basées sur l'écoute, la confiance et
+                                        l'accompagnement de nos clients.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                 </div>
             </div>
         </section>
+
+
 
         <!-- Section Notre équipe -->
-        <section class="py-12 md:py-16 bg-[#f1f2f2]" data-aos="fade-up">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <section class="py-14 md:py-20 bg-[#FAFAFA]" data-aos="fade-up">
+            <div class="max-w-8xl mx-auto px-6 lg:px-8">
 
-                <div class="text-center mb-10 md:mb-12">
-                    <h2 class="text-3xl md:text-4xl font-black text-black mb-3 uppercase tracking-tighter">
-                        Notre <span class="text-yellow-600">Équipe</span>
+                <div class="text-center mb-12 md:mb-14">
+                    <div
+                        class="text-xs font-semibold tracking-widest uppercase text-[#E5B420] flex items-center justify-center gap-3 mb-3">
+                        <span>—</span>
+                        <span>MEMBRE DE L'ÉQUIPE</span>
+                        <span>—</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1A1A1A] tracking-tight">
+                        Les esprits créatifs derrières Elvirex
                     </h2>
-                    <div class="w-12 h-1 bg-[#CA161A] mx-auto rounded-full mb-4"></div>
-                    <p class="text-gray-600 max-w-xl mx-auto font-medium">
-                        Des experts passionnés dévoués à la réussite de votre stratégie digitale.
-                    </p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
                     @php
                         $team = [
-                            ['name' => ' Mr ASSOGBA Clétus', 'role' => 'Directeur Général', 'img' => 'Elvi_42.jpg'],
-                            ['name' => 'Mr  SAGUI N. Carlos', 'role' => 'UI/UX Designer', 'img' => 'Elvi_24.jpg'],
-                            ['name' => 'Mme Warépia WANKOU', 'role' => 'Chargée des Ressources Humaines', 'img' => 'Elvi_25.jpg'],
-                            ['name' => 'Mr TOPANOU Emmanuel', 'role' => 'Développeur Web', 'img' => 'Elvi_13.jpg'],
-                             ['name' => 'Mme SOLEDJI Justine Hélène', 'role' => 'Sécretaire de Direction', 'img' => 'Elvi_44.jpeg'],
+                            ['name' => 'Mr Clétus ASSOGBA', 'role' => 'Directeur Général', 'img' => 'Elvi_42.jpg'],
+                            [
+                                'name' => 'Mme Warépia WANKOU',
+                                'role' => 'Resp. Ressources Humaines',
+                                'img' => 'Elvi_25.jpg',
+                            ],
+                            ['name' => 'Mr Carlos SAGUI', 'role' => 'UX/UI Designer', 'img' => 'Elvi_24.jpg'],
+                            ['name' => 'Mr Emmanuel TOPANOU', 'role' => 'Développeur Web', 'img' => 'Elvi_13.jpg'],
+                            [
+                                'name' => 'Mme SOLEDJI Justine Hélène',
+                                'role' => 'Sécretaire de Direction',
+                                'img' => 'Elvi_44.jpeg',
+                            ],
                         ];
                     @endphp
 
-                    @foreach($team as $member)
-                    <div class="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100">
-                        <div class="relative aspect-[4/5] overflow-hidden">
-                            <img src="{{ asset('assets/images/' . $member['img']) }}" 
-                                alt="{{ $member['name'] }}"
-                                class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" />
-                            
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
-                                <div class="flex space-x-3">
-                                    
+                    @foreach ($team as $member)
+                        <div
+                            class="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100">
+                            <div class="relative aspect-[4/4.3] overflow-hidden">
+                                <img src="{{ asset('assets/images/' . $member['img']) }}" alt="{{ $member['name'] }}"
+                                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-all duration-700" />
+
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                                    <div class="flex space-x-3">
+
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="p-5 text-center bg-white">
-                            <h3 class="text-lg font-bold text-black mb-1">
-                                {{ $member['name'] }}
-                            </h3>
-                            <p class="text-sm font-bold text-[#CA161A] uppercase tracking-wider">
-                                {{ $member['role'] }}
-                            </p>
+                            <div class="py-5 px-4 text-center bg-white">
+                                <h3 class="text-base md:text-lg font-bold text-[#1A1A1A] mb-1">
+                                    {{ $member['name'] }}
+                                </h3>
+                                <p class="text-xs md:text-sm font-medium text-[#CA161A]">
+                                    {{ $member['role'] }}
+                                </p>
+                            </div>
                         </div>
-                    </div>
                     @endforeach
 
                 </div>
@@ -310,38 +348,8 @@
         </section>
 
 
-        <!-- CTA -->
-        <section class="bg-black py-16 md:py-24 text-white overflow-hidden">
-            <div class="max-w-4xl mx-auto text-center px-6" data-aos="zoom-in">
-
-                <h2 class="text-3xl sm:text-3xl md:text-4xl font-black mb-6 tracking-tight">
-                    Vous avez un projet en tête ?
-                </h2>
-
-                <p class="text-lg md:text-xl mb-10 text-gray-400 font-medium max-w-2xl mx-auto leading-relaxed">
-                    Discutons ensemble de vos besoins et trouvons la solution digitale adaptée pour propulser votre entreprise.
-                </p>
-
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
-
-                    <a href="{{ url('/contact') }}" 
-                    class="bg-[#CA161A] text-white font-bold py-4 px-10 rounded-xl hover:bg-red-700 transition-all duration-300 w-full sm:w-auto flex items-center justify-center space-x-3 text-lg shadow-lg shadow-red-900/20 hover:scale-105 transform">
-                        <span>Faire une demande gratuite</span>
-                        <i class="ph ph-arrow-right font-bold"></i>
-                    </a>
-
-                    <a href="{{ url('/realisations') }}"
-                    class="border-2 border-white/30 text-white font-bold py-4 px-10 rounded-xl hover:bg-white hover:text-black hover:border-white transition-all duration-300 w-full sm:w-auto text-lg hover:scale-105 transform">
-                        Nos réalisations
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
 
 
-      
 
 
 
@@ -351,6 +359,4 @@
 
 @push('scripts')
     <script src="{{ asset('js/script-a propos.js') }}"></script>
-    
-  
 @endpush

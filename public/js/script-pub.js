@@ -1,28 +1,31 @@
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Sélectionnez TOUS les boutons de détails
-    const detailButtons = document.querySelectorAll('.detail-button');
+    const filterButtons = document.querySelectorAll('.emission-filter');
+    const cards = document.querySelectorAll('.emission-card');
+    const normalize = value => (value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
 
-    detailButtons.forEach(button => {
-        button.addEventListener('click', (event) => {
-            
-            // Empêche l'événement de se propager aux conteneurs parents (comme la carte entière)
-            event.stopPropagation(); 
-            
-            const partnerId = event.currentTarget.getAttribute('data-partner-id');
-            
-            if (partnerId) {
-                // 1. Stocker l'ID dans le localStorage (Ceci est correct)
-                localStorage.setItem('selectedPartnerId', partnerId);
-                
-                // 2. Rediriger vers la route de détails en incluant l'ID (slug)
-                // Utilise la route Laravel définie: /details-partner/{slug}
-                window.location.href = '/details-partner/' + encodeURIComponent(partnerId);
-            } else {
-                console.error("Erreur: Le bouton cliqué n'a pas d'attribut data-partner-id.");
-            }
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const filter = button.dataset.emissionFilter;
+
+            filterButtons.forEach(filterButton => {
+                const active = filterButton === button;
+                filterButton.classList.toggle('active', active);
+                filterButton.classList.toggle('bg-[#CA161A]', active);
+                filterButton.classList.toggle('text-white', active);
+                filterButton.classList.toggle('bg-white', !active);
+                filterButton.classList.toggle('text-gray-700', !active);
+                filterButton.setAttribute('aria-pressed', String(active));
+            });
+
+            cards.forEach(card => {
+                card.hidden = filter !== 'all'
+                    && normalize(card.dataset.category) !== normalize(filter);
+            });
         });
     });
-
-   
 });

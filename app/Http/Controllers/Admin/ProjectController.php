@@ -30,9 +30,13 @@ class ProjectController extends Controller
             'client' => 'nullable|max:255',
             'description' => 'required',
             'site_links' => 'nullable|string',
+            'features' => 'nullable|string|max:5000',
+            'started_at' => 'nullable|date',
+            'duration' => 'nullable|string|max:100',
         ]);
 
-        $baseData = $request->except('images', 'site_links');
+        $baseData = $request->except('images', 'site_links', 'features');
+        $baseData['features'] = $this->parseFeatures($request->input('features'));
         $siteLinks = $this->parseSiteLinks($request->input('site_links'));
         $createdCount = 0;
 
@@ -69,9 +73,13 @@ class ProjectController extends Controller
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
             'description' => 'required',
             'site_links' => 'nullable|string',
+            'features' => 'nullable|string|max:5000',
+            'started_at' => 'nullable|date',
+            'duration' => 'nullable|string|max:100',
         ]);
 
         $data = $request->all();
+        $data['features'] = $this->parseFeatures($request->input('features'));
 
         $existingImages = is_array($project->images) ? $project->images : [];
         if ($request->hasFile('images')) {
@@ -85,11 +93,7 @@ class ProjectController extends Controller
             $data['image'] = $existingImages[0];
         }
         $data['images'] = $existingImages;
-        if ($request->filled('site_links')) {
-            $data['site_links'] = $this->parseSiteLinks($request->input('site_links'));
-        } else {
-            unset($data['site_links']);
-        }
+        $data['site_links'] = $this->parseSiteLinks($request->input('site_links'));
 
         $project->update($data);
 
@@ -120,6 +124,19 @@ class ProjectController extends Controller
 
         return collect(preg_split('/\r\n|\r|\n/', $siteLinks))
             ->map(fn ($link) => trim($link))
+            ->filter()
+            ->values()
+            ->all();
+    }
+
+    private function parseFeatures(?string $features): array
+    {
+        if (!$features) {
+            return [];
+        }
+
+        return collect(preg_split('/\r\n|\r|\n/', $features))
+            ->map(fn ($feature) => trim($feature))
             ->filter()
             ->values()
             ->all();

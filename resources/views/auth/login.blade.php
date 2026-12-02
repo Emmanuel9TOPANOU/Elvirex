@@ -118,6 +118,15 @@
                     </div>
                 </form>
 
+                @if ($canRegisterAdmin)
+                    <p class="mt-8 text-center text-sm text-gray-500">
+                        Aucun administrateur n’a encore été créé.
+                        <a href="{{ route('register') }}" class="font-bold text-red-600 hover:text-red-700">
+                            Créer le premier compte administrateur
+                        </a>
+                    </p>
+                @endif
+
             </div>
         </div>
     </div>

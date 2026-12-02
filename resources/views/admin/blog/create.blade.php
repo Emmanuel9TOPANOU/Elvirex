@@ -21,9 +21,12 @@
             <div class="space-y-2">
                 <label class="text-sm font-bold text-gray-700">Catégorie</label>
                 <select name="category" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition uppercase text-xs font-bold">
-                    <option value="COMMUNICATION">Communication</option>
-                    <option value="DIGITAL">Digital</option>
-                    <option value="FORMATIONS">Formations</option>
+                    <option value="Branding">Branding</option>
+                    <option value="Marketing digital">Marketing digital</option>
+                    <option value="Création web">Création web</option>
+                    <option value="Communication">Communication</option>
+                    <option value="Community management">Community management</option>
+                    <option value="FORMATIONS">Création web</option>
                 </select>
             </div>
         </div>
@@ -38,7 +41,7 @@
         </div>
 
         <div class="space-y-2">
-            <label class="text-sm font-bold text-gray-700">Résumé (Excerpt)</label>
+            <label class="text-sm font-bold text-gray-700">Résumé</label>
             <textarea name="excerpt" rows="2" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition"></textarea>
         </div>
 

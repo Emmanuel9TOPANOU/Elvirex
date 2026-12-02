@@ -44,6 +44,10 @@
 
     <link rel="icon" type="image/png" href="{{ asset('assets/images/logo.png') }}?v={{ time() }}">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <script src="https://cdn.tailwindcss.com"></script>
 
     <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
@@ -55,7 +59,7 @@
 <body>
 
     <header
-        class="flex items-center justify-between p-4 fixed top-0 w-full z-50 bg-gray-50 border-b border-gray-200 transition-all duration-300">
+        class="flex items-center justify-between p-4 fixed top-0 w-full z-50 bg-white border-b border-gray-200 transition-all duration-300">
 
         <div class="logo flex items-center">
             <a href="{{ url('/') }}">
@@ -104,8 +108,8 @@
                         <li><a href="{{ url('/blog') }}"
                                 class="font-lora text-lg block pl-3 py-1 transition duration-500 {{ Request::is('blog*') ? $activeClassesMobile : $defaultClassesMobile }}">Blog</a>
                         </li>
-                        <li><a href="{{ url('/espace-pubs') }}"
-                                class="font-lora text-lg block pl-3 py-1 transition duration-500 {{ Request::is('espace-pubs*') ? $activeClassesMobile : $defaultClassesMobile }}">Espace-Pub</a>
+                        <li><a href="{{ route('partners.list') }}"
+                                class="font-lora text-lg block pl-3 py-1 transition duration-500 {{ Request::is('espace-pubs*') ? $activeClassesMobile : $defaultClassesMobile }}">Elvirex TV</a>
                         </li>
                         <li><a href="{{ url('/contact') }}"
                                 class="font-lora text-lg block pl-3 py-1 transition duration-500 {{ Request::is('contact') ? $activeClassesMobile : $defaultClassesMobile }}">Contact</a>
@@ -143,8 +147,8 @@
                 <li><a href="{{ url('/blog') }}"
                         class="font-lora pb-1 transition duration-500 {{ Request::is('blog*') ? $activeClassesDesktop : $defaultClassesDesktop }}">Blog</a>
                 </li>
-                <li><a href="{{ url('/espace-pubs') }}"
-                        class="font-lora pb-1 transition duration-500 {{ Request::is('espace-pubs*') ? $activeClassesDesktop : $defaultClassesDesktop }}">Espace-Pub</a>
+                <li><a href="{{ route('partners.list') }}"
+                        class="font-lora pb-1 transition duration-500 {{ Request::is('espace-pubs*') ? $activeClassesDesktop : $defaultClassesDesktop }}">Elvirex TV</a>
                 </li>
                 <li><a href="{{ url('/contact') }}"
                         class="font-lora pb-1 transition duration-500 {{ Request::is('contact') ? $activeClassesDesktop : $defaultClassesDesktop }}">Contact</a>
@@ -163,8 +167,8 @@
         @yield('content')
     </main>
 
-    <footer class="bg-black text-white pt-16 pb-6 px-6 md:px-12">
-        <div class="max-w-7xl mx-auto">
+    <footer class="bg-[#0F172A] text-white pt-16 pb-6 px-6 md:px-12">
+        <div class="max-w-8xl mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
 
                 <div>
@@ -212,7 +216,9 @@
                         <li><a href="{{ url('/portfolio') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Portfolio</a></li>
                         <li><a href="{{ url('/a-propos') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">À propos</a></li>
                         <li><a href="{{ url('/blog') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Blog</a></li>
+                        <li><a href="{{ route('partners.list') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Elvirex TV</a></li>
                         <li><a href="{{ url('/contact') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Contact</a></li>
+                        
                         @auth
                             @if (auth()->user()->role === 'admin')
                                 <li><a href="{{ route('admin.index') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Panel Admin</a></li>
@@ -284,7 +290,6 @@
     </button>
 
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script src="{{ asset('js/script-index.js') }}"></script>
     <script src="{{ asset('js/script-nav.js') }}"></script>
     <script src="{{ asset('js/script-modal.js') }}"></script>
     <script src="{{ asset('js/main.js') }}"></script>

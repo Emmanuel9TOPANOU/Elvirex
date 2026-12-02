@@ -28,10 +28,32 @@
             </div>
 
             <div class="space-y-2">
+                <label for="started_at" class="text-sm font-bold text-gray-700">Date de début du projet</label>
+                <input id="started_at" type="date" name="started_at"
+                    value="{{ old('started_at', $project->started_at?->format('Y-m-d')) }}"
+                    class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition">
+                @error('started_at') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="space-y-2">
+                <label for="duration" class="text-sm font-bold text-gray-700">Durée du projet</label>
+                <input id="duration" type="text" name="duration" value="{{ old('duration', $project->duration) }}"
+                    placeholder="Ex: 1 mois"
+                    class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition">
+                @error('duration') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="space-y-2">
                 <label class="text-sm font-bold text-gray-700">Catégorie</label>
                 <select name="category" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition font-bold text-xs uppercase">
                     <option value="GRAPHISME" {{ $project->category == 'GRAPHISME' ? 'selected' : '' }}>Graphisme</option>
-                    <option value="WEB" {{ $project->category == 'WEB' ? 'selected' : '' }}>Web</option>
+                    @if ($project->category === 'WEB')
+                        <option value="WEB" selected>Création web</option>
+                    @endif
+                    <option value="Branding &amp; Identité visuelle" {{ $project->category == 'Branding & Identité visuelle' ? 'selected' : '' }}>Branding &amp; Identité visuelle</option>
+                    <option value="Création web" {{ $project->category == 'Création web' ? 'selected' : '' }}>Création web</option>
+                    <option value="Marketing Digital" {{ $project->category == 'Marketing Digital' ? 'selected' : '' }}>Marketing Digital</option>
+                    <option value="Formation" {{ $project->category == 'Formation' ? 'selected' : '' }}>Formation</option>
                     <option value="EVENEMENTIEL" {{ $project->category == 'EVENEMENTIEL' ? 'selected' : '' }}>Événementiel</option>
                 </select>
             </div>
@@ -75,7 +97,7 @@
 
         <div class="space-y-2">
             <label class="text-sm font-bold text-gray-700">Lien du site web</label>
-            <input type="url" name="site_links" value="{{ old('site_links', $project->site_links) }}" placeholder="Ex: https://mon-projet-web.com" 
+            <input type="url" name="site_links" value="{{ old('site_links', implode(PHP_EOL, $project->site_links ?? [])) }}" placeholder="Ex: https://mon-projet-web.com" 
                 class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition">
             <p class="text-xs text-gray-500">Adresse de déploiement en ligne, utile principalement pour la catégorie WEB.</p>
         </div>
@@ -85,6 +107,14 @@
             <textarea name="description" rows="6" 
                 class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition @error('description') ring-2 ring-red-500 @enderror">{{ old('description', $project->description) }}</textarea>
             @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+        </div>
+
+        <div class="space-y-2">
+            <label for="features" class="text-sm font-bold text-gray-700">Fonctionnalités (une par ligne)</label>
+            <textarea id="features" name="features" rows="5"
+                placeholder="Soumission de documents en ligne&#10;Espace membre sécurisé&#10;Interface responsive"
+                class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition">{{ old('features', implode(PHP_EOL, $project->features ?? [])) }}</textarea>
+            @error('features') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
         </div>
 
         <div class="space-y-2">

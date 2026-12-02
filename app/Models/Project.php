@@ -18,11 +18,16 @@ class Project extends Model
         'client', 
         'description', 
         'results', 
-        'tags'
+        'tags',
+        'features',
+        'started_at',
+        'duration',
     ];
 
     protected $casts = [
         'images' => 'array',
         'site_links' => 'array',
+        'features' => 'array',
+        'started_at' => 'date',
     ];
 }

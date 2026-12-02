@@ -3,116 +3,336 @@
 @section('title', 'Notre Blog - Actualités et Conseils')
 
 @section('content')
-    <main class="mt-24">
 
 
-        <section
-            class="relative h-[70vh] bg-cover bg-center text-white flex items-center justify-center p-4 animate-ken-burns"
-            style="background-image: url('{{ asset('assets/images/Elvi_09.jpeg') }}');" data-aos="zoom-in"
-            data-aos-duration="1500">
-            <div class="absolute inset-0 bg-black/60"></div>
-            <div class="relative z-10 text-center">
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold font-lora tracking-wide drop-shadow-lg"
-                    data-aos="fade-right">Notre Blog</h1>
-                <p class="mt-4 text-yellow-100 text-xl md:text-2xl lg:text-3xl font-light" data-aos="fade-left">
-                    Découvrez nos articles, conseils et actualités inspirantes.
-                </p>
+    <main class="blog-page mt-20 md:mt-24">
+        <section class="bg-[#F8F9FC] py-16 md:py-24 lg:py-32">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Titre -->
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-[#111827] font-sans tracking-tight mb-4">
+                    Blog
+                </h1>
+
+                <!-- Fil d'Ariane (Breadcrumb) -->
+                <nav class="flex items-center space-x-2 text-sm md:text-base">
+                    <a href="{{ url('/') }}" class="text-gray-500 hover:text-gray-700 transition-colors">Accueil</a>
+                    <span class="text-gray-400">
+                        <!-- Icône flèche droite -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </span>
+                    <span class="text-[#ef4444]">Blog</span>
+                </nav>
             </div>
         </section>
 
-        <div class="max-w-6xl mx-auto px-4 mt-10 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="relative w-full md:w-1/3">
-                <input type="text" id="searchInput" placeholder="Rechercher un article..."
-                    class="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-red-500">
-            </div>
-            <div class="flex flex-wrap justify-center md:justify-end items-center gap-4 w-full md:w-2/3">
-                <button class="filter-btn bg-red-600 text-white text-sm font-semibold px-4 py-2 rounded-full"
-                    data-category="all">Tous</button>
-                <button class="filter-btn bg-gray-200 text-black text-sm font-semibold px-4 py-2 rounded-full"
-                    data-category="COMMUNICATION">Communication</button>
-                <button class="filter-btn bg-gray-200 text-black text-sm font-semibold px-4 py-2 rounded-full"
-                    data-category="DIGITAL">Digital</button>
-                <button class="filter-btn bg-gray-200 text-black text-sm font-semibold px-4 py-2 rounded-full"
-                    data-category="FORMATIONS">Formations</button>
-            </div>
-        </div>
-
-        @if (isset($featured) && $featured)
-            <section class="py-12 bg-gray-50">
-                <div class="max-w-6xl mx-auto px-4">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-8">Article à la une</h2>
-                    <div
-                        class="bg-white rounded-2xl shadow-sm overflow-hidden flex flex-col md:flex-row border border-gray-100">
-                        <div class="md:w-1/2">
-                            <img src="{{ asset($featured->image) }}" alt="{{ $featured->title }}"
-                                class="w-full h-64 md:h-full object-cover">
-                        </div>
-                        <div class="md:w-1/2 p-8 flex flex-col justify-between">
-                            <div>
-                                <span
-                                    class="text-red-600 text-sm font-semibold uppercase tracking-wide">{{ $featured->category }}</span>
-                                <h3 class="text-2xl font-bold text-gray-900 mt-2">{{ $featured->title }}</h3>
-                                <p class="text-gray-600 mt-4 leading-relaxed">{{ Str::limit($featured->excerpt, 180) }}</p>
-                            </div>
-                            <div class="mt-6">
-                                <a href="{{ route('blog.show', $featured->slug) }}"
-                                    class="inline-flex items-center bg-red-700 hover:bg-red-800 text-white font-semibold py-3 px-6 rounded-md transition duration-300">
-                                    Lire l'article <span class="ml-2">→</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+        <section class="blog-catalog py-8 md:py-12">
+            <div class="max-w-8x1 mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="blog-tabs" aria-label="Filtrer les articles par catégorie">
+                    <button class="filter-btn active" type="button" data-category="all" aria-pressed="true">Tous</button>
+                    @foreach ($articles->pluck('category')->filter()->unique()->sort() as $category)
+                        <button class="filter-btn" type="button" data-category="{{ $category }}"
+                            aria-pressed="false">{{ $category }}</button>
+                    @endforeach
                 </div>
-            </section>
-        @endif
 
-        <div class="container mx-auto px-4 py-12">
-            <h2 class="text-xl font-semibold mb-8 text-gray-800">Derniers articles</h2>
-            <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-                @forelse($articles as $article)
-                    <div class="blog-card bg-white rounded-lg shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300"
-                        data-category="{{ strtoupper($article->category) }}">
-                        <div class="relative h-48">
-                            <img src="{{ asset($article->image) }}" class="w-full h-full object-cover"
-                                alt="{{ $article->title }}">
-                            <span
-                                class="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">
-                                {{ $article->category }}
-                            </span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-3 text-gray-900 leading-tight">{{ $article->title }}</h3>
-                            <p class="text-gray-600 mb-4 text-sm">{{ Str::limit($article->excerpt, 100) }}</p>
-                            <a href="{{ route('blog.show', $article->slug) }}"
-                                class="flex items-center text-red-600 font-semibold hover:text-red-800 transition-colors">
-                                Lire la suite <span class="ml-1">→</span>
+                <div id="blog-grid" class="blog-grid">
+                    @forelse($articles as $article)
+                        @php
+                            $category = strtoupper($article->category);
+                            $date = $article->created_at
+                                ? \Carbon\Carbon::parse($article->created_at)->locale('fr')->isoFormat('D MMM YYYY')
+                                : '';
+                        @endphp
+                        <article class="blog-card" data-category="{{ $category }}">
+                            <a href="{{ route('blog.show', $article->slug) }}" class="blog-card-link"
+                                aria-label="{{ $article->title }}">
+                                <div class="blog-card-image">
+                                    <img src="{{ asset($article->image) }}" alt="{{ $article->title }}" loading="lazy">
+                                    @if ($date)
+                                        <span class="blog-date">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <path
+                                                    d="M7 2v3M17 2v3M3.5 9h17M5.5 4h13A2.5 2.5 0 0 1 21 6.5v12A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5v-12A2.5 2.5 0 0 1 5.5 4Z"
+                                                    fill="none" stroke="currentColor" stroke-width="2"
+                                                    stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                            {{ $date }}
+                                        </span>
+                                    @endif
+                                </div>
+                                <div class="blog-card-body">
+                                    <h2>{{ $article->title }}</h2>
+                                    <p>{{ Str::limit($article->excerpt, 145) }}</p>
+                                </div>
                             </a>
-                        </div>
-                    </div>
-                @empty
-                    <div class="col-span-full py-12">
-                        <p class="text-center text-gray-500 italic">Aucun article trouvé pour le moment.</p>
-                    </div>
-                @endforelse
-            </div>
-        </div>
-
-        <section class="py-20 bg-[#0F172A] text-white text-center relative overflow-hidden">
-            <div class="container mx-auto px-6 relative z-10">
-                <h2 class="text-3xl sm:text-4xl font-bold mb-6 font-lora tracking-tight">Prêt à booster votre communication
-                    ?</h2>
-                <p class="text-base sm:text-lg mb-10 text-gray-300 font-lora max-w-2xl mx-auto">
-                    Discutons ensemble de vos besoins et trouvons la solution adaptée.
-                </p>
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
-                    <a href="{{ url('/contact') }}"
-                        class="bg-[#CA161A] text-white font-bold py-3 px-8 rounded-md hover:bg-[#b51216] transition duration-300 w-full sm:w-auto text-lg transform hover:scale-105">
-                        Faire une demande gratuite &rarr;
-                    </a>
+                        </article>
+                    @empty
+                    @endforelse
+                    <p id="blog-empty" class="blog-empty" @if ($articles->isNotEmpty()) hidden @endif>
+                        @if ($articles->isEmpty())
+                            Aucun article n'est disponible pour le moment.
+                        @else
+                            Aucun article trouvé dans cette catégorie.
+                        @endif
+                    </p>
                 </div>
+
+                @if ($articles->count() > 0)
+                    <nav id="blog-pagination" class="blog-pagination" aria-label="Pagination du blog"></nav>
+                @endif
             </div>
         </section>
     </main>
+
+    <style>
+        .blog-page {
+            background: #fff;
+            min-height: 70vh;
+        }
+
+        .blog-hero {
+            display: flex;
+            align-items: center;
+            min-height: 166px;
+            padding: 32px 0;
+            background: #f7f8fb;
+        }
+
+        .blog-hero h1 {
+            margin: 0 0 7px;
+            color: #111827;
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        .blog-hero nav {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding-left: 2px;
+            color: #6b7280;
+            font-size: 11px;
+        }
+
+        .blog-hero nav a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .blog-hero nav span[aria-current="page"] {
+            color: #cf1017;
+        }
+
+        .blog-catalog {
+            overflow: hidden;
+        }
+
+        .blog-tabs {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .blog-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .blog-tabs .filter-btn {
+            border: 0;
+            border-radius: 3px;
+            background: #eeeeee;
+            color: #8b8fa3;
+            flex: 0 0 auto;
+            font-family: 'Manrope', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 10px 13px;
+            transition: background-color .2s ease, color .2s ease;
+        }
+
+        .blog-tabs .filter-btn.active {
+            background: #cf1017;
+            color: #fff;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 34px 28px;
+        }
+
+        .blog-card {
+            min-width: 0;
+            border-radius: 22px;
+            background: #f8f9fb;
+            overflow: hidden;
+        }
+
+        .blog-card-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .blog-card-image {
+            height: 235px;
+            position: relative;
+            overflow: visible;
+            border-radius: 22px 22px 0 0;
+            background: #eef0f4;
+        }
+
+        .blog-card-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            border-radius: 22px 22px 0 0;
+            transition: transform .45s ease;
+        }
+
+        .blog-card-link:hover .blog-card-image img {
+            transform: scale(1.035);
+        }
+
+        .blog-date {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translate(-50%, 50%);
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 34px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: #e5b324;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .blog-date svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .blog-card-body {
+            min-height: 170px;
+            padding: 34px 22px 26px;
+            background: #f8f9fb;
+            text-align: center;
+        }
+
+        .blog-card-body h2 {
+            min-height: 52px;
+            margin: 0 auto 14px;
+            color: #111827;
+            font-size: 22px;
+            font-weight: 500;
+            line-height: 1.35;
+        }
+
+        .blog-card-body p {
+            margin: 0 auto;
+            max-width: 390px;
+            color: #9aa0b0;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .blog-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: #9ca3af;
+            padding: 60px 0;
+        }
+
+        .blog-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 38px;
+        }
+
+        .blog-page-btn {
+            min-width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 4px;
+            background: #efefef;
+            color: #c01820;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 0 12px;
+            cursor: pointer;
+        }
+
+        .blog-page-btn.current {
+            background: #cf1017;
+            color: #fff;
+        }
+
+        .blog-page-btn:disabled {
+            opacity: .35;
+            cursor: default;
+        }
+
+        @media (max-width: 900px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 620px) {
+            .blog-hero {
+                min-height: 140px;
+            }
+
+            .blog-catalog {
+                padding-top: 20px;
+            }
+
+            .blog-tabs {
+                margin-right: -16px;
+                padding-right: 16px;
+                margin-bottom: 18px;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .blog-card-image {
+                height: 220px;
+            }
+
+            .blog-card-body {
+                min-height: 0;
+                padding: 30px 14px 20px;
+            }
+
+            .blog-card-body h2 {
+                min-height: 0;
+                font-size: 19px;
+            }
+        }
+    </style>
+
+
 @endsection
 
 @push('scripts')

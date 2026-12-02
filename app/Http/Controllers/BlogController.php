@@ -32,7 +32,38 @@ class BlogController extends Controller
                           ->where('is_published', true)
                           ->firstOrFail();
 
-        // On retourne la vue 'article-detail.blade.php'
-        return view('article-detail', compact('article'));
+        $categoryLabels = [
+            'BRANDING' => 'Branding',
+            'DIGITAL' => 'Marketing digital',
+            'MARKETING' => 'Marketing digital',
+            'WEB' => 'Création web',
+            'CREATION WEB' => 'Création web',
+            'COMMUNICATION' => 'Communication',
+            'COMMUNITY' => 'Community management',
+            'COMMUNITY MANAGEMENT' => 'Community management',
+            'EVENEMENTIEL' => 'Événementiel',
+            'ÉVÉNEMENTIEL' => 'Événementiel',
+            'FORMATIONS' => 'Formations',
+        ];
+
+        $categoryCounts = Article::where('is_published', true)
+            ->selectRaw('category, COUNT(*) as articles_count')
+            ->groupBy('category')
+            ->get()
+            ->reduce(function ($counts, $item) use ($categoryLabels) {
+                $key = mb_strtoupper(trim($item->category));
+                $label = $categoryLabels[$key] ?? mb_convert_case(mb_strtolower($key), MB_CASE_TITLE, 'UTF-8');
+                $counts[$label] = ($counts[$label] ?? 0) + $item->articles_count;
+
+                return $counts;
+            }, []);
+
+        $relatedArticles = Article::where('is_published', true)
+            ->where('id', '!=', $article->id)
+            ->latest()
+            ->take(5)
+            ->get();
+
+        return view('article-detail', compact('article', 'categoryCounts', 'relatedArticles'));
     }
 }

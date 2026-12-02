@@ -1,108 +1,116 @@
 @extends('layouts.app')
 
+@section('title', 'Elvirex TV - Émissions')
+
 @section('content')
 <main class="mt-24">
 
 
   <!-- Section Héro : Chaine Elvirex TV -->
-<section class="relative h-[70vh] w-full bg-cover bg-center text-white py-20 flex items-center justify-center" 
-         style="background-image: url('{{ asset('assets/images/Elvi_37.jpeg') }}');">
-    <div class="absolute inset-0 bg-black opacity-60"></div>
-    <div class="relative z-10 max-w-5xl mx-auto text-center px-4">
-        <div class="relative z-10 text-center">
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold font-lora tracking-wide drop-shadow-lg" data-aos="fade-right">
-                Elvirex TV
-            </h1>
-            <p class="mt-4 text-xl md:text-2xl lg:text-3xl text-yellow-100 font-light" data-aos="fade-left">
-                Suivez toutes nos émissions exclusives, reportages et productions publiés directement depuis notre studio.
-            </p>
-        </div>
-    </div>
-</section>
+        <section class="bg-[#F8F9FC] py-16 md:py-24 lg:py-32">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Titre -->
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-[#111827] font-sans tracking-tight mb-4">
+                    Elvirex TV
+                </h1>
+
+                <!-- Fil d'Ariane (Breadcrumb) -->
+                <nav class="flex items-center space-x-2 text-sm md:text-base">
+                    <a href="{{ url('/') }}" class="text-gray-500 hover:text-gray-700 transition-colors">Accueil</a>
+                    <span class="text-gray-400">
+                        <!-- Icône flèche droite -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </span>
+                    <span class="text-[#ef4444]">Elvirex TV</span>
+                </nav>
+            </div>
+        </section>
 
     <!-- Section Grille des Émissions -->
-    <section class="bg-gray-50 py-10 md:py-16">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-black mb-3" data-aos="fade-up">
-                    Nos dernières <span class="text-yellow-500">émissions</span> et programmes
-                </h2>
-                <p class="text-black max-w-5xl mx-auto">
-                    Elvirex Communication vous invite à découvrir ses grilles de programmes. Des contenus vérifiés, enrichissants et de qualité produits au Bénin.
-                </p>
-            </div>
+   <!-- Section Grille des Émissions -->
+    <section class="bg-white py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @if($emissions->isNotEmpty())
+                <div class="flex flex-wrap justify-center gap-3 mb-8" id="emission-filters" aria-label="Filtrer les émissions">
+                    <button type="button" class="emission-filter active px-4 py-2 rounded-full bg-[#CA161A] text-white text-sm font-semibold"
+                        data-emission-filter="all" aria-pressed="true">Toutes</button>
+                    @foreach($emissions->pluck('category')->filter()->unique()->sort() as $category)
+                        <button type="button" class="emission-filter px-4 py-2 rounded-full bg-gray-100 text-gray-700 text-sm font-semibold hover:bg-gray-200 transition"
+                            data-emission-filter="{{ $category }}" aria-pressed="false">{{ $category }}</button>
+                    @endforeach
+                </div>
+            @endif
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                 @forelse($emissions as $emission)
-                    <div class="bg-white rounded-lg shadow-md hover:shadow-xl hover:scale-[1.02] transition duration-300 overflow-hidden group cursor-pointer">
-                        <div class="h-40 w-full rounded-t-lg overflow-hidden relative">
+                    <article class="emission-card bg-white flex flex-col group"
+                        data-category="{{ $emission->category }}">
+                        <a href="{{ route('partner.details', $emission->slug) }}" class="block h-52 w-full rounded-xl overflow-hidden bg-gray-100 mb-3.5">
                             <img src="{{ asset($emission->image) }}" alt="{{ $emission->name }}"
-                                class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500 ease-in-out" />
-                            <!-- Badge indiquant la nature de la vidéo si disponible (ex: Direct ou Replay) -->
-                            <div class="absolute top-2 right-2 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider animate-pulse">
-                                Replay
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500 ease-in-out" loading="lazy" />
+                        </a>
+
+                        <div class="flex flex-col flex-1">
+                            <div class="flex flex-wrap items-center gap-3.5 mb-2.5 text-xs text-gray-500">
+                                <span class="inline-block bg-[#e5b324] text-white px-3 py-1 rounded-full font-medium leading-none">
+                                    {{ $emission->category }}
+                                </span>
+                                <span class="inline-flex items-center gap-1">
+                                    <i class="ph ph-eye text-sm text-gray-500" aria-hidden="true"></i>
+                                    {{ $emission->views ?? 0 }}
+                                </span>
+                                <span class="inline-flex items-center gap-1">
+                                    <i class="ph ph-clock text-sm text-gray-500" aria-hidden="true"></i>
+                                    {{ $emission->experience ?: 'Durée non précisée' }}
+                                </span>
                             </div>
-                        </div>
 
-                        <div class="p-5">
-                            <span class="inline-block bg-[#FDDD9B] text-[#FF7F00] px-3 py-1 rounded-lg font-semibold text-xs mb-3 group-hover:bg-[#FF7F00] group-hover:text-white transition duration-300">
-                                {{ $emission->category }}
-                            </span>
-
-                            <h3 class="text-xl font-bold mb-2 text-black leading-tight group-hover:text-[#FF7F00] transition duration-300">
-                                {{ $emission->name }}
+                            <h3 class="text-base md:text-lg font-medium text-[#1f2937] leading-snug mb-3 group-hover:text-[#b91c1c] transition duration-300">
+                                <a href="{{ route('partner.details', $emission->slug) }}">
+                                    {{ $emission->name }}
+                                </a>
                             </h3>
 
-                            <p class="text-black text-sm mb-4 line-clamp-4">
+                            <p class="text-gray-500 text-xs md:text-sm mb-3 line-clamp-3">
                                 {{ $emission->description }}
                             </p>
 
-                            <div class="flex items-center gap-4 text-sm text-black mb-5">
-                                <!-- Durée de l'émission ou Nombre de vues (ex-stats_users) -->
-                                <span class="flex items-center gap-1">
-                                    <i class="ph ph-clock text-base text-[#FF7F00] group-hover:text-black transition duration-300"></i>
-                                    {{ $emission->stats_users }}
+                            <div class="mt-auto pt-3 border-t border-gray-100 flex items-center justify-between gap-2 text-xs text-gray-400">
+                                <span class="inline-flex items-center gap-1.5">
+                                    <i class="ph ph-calendar-blank text-sm text-gray-400" aria-hidden="true"></i>
+                                    {{ $emission->created_at ? $emission->created_at->locale('fr')->isoFormat('D MMMM YYYY') : 'Date non précisée' }}
                                 </span>
-                                <!-- Date de diffusion ou saison (ex-stats_experience) -->
-                                <span class="flex items-center gap-1">
-                                    <i class="ph ph-calendar-play text-base text-[#FF7F00] group-hover:text-black transition duration-300"></i>
-                                    {{ $emission->stats_experience }}
-                                </span>
+                                <a href="{{ route('partner.details', $emission->slug) }}"
+                                    class="inline-flex items-center gap-1 text-[#991b1b] font-semibold hover:underline">
+                                    Regarder <i class="ph ph-play-circle text-sm" aria-hidden="true"></i>
+                                </a>
                             </div>
-
-                            <button class="inline-flex items-center justify-center w-full text-white font-semibold py-2 rounded-lg shadow-lg transition duration-300 detail-button"
-                                data-partner-id="{{ $emission->slug }}"
-                                style="background: linear-gradient(to right, #FFCE33 0%, #ff3407 100%);">
-                                Regarder l'émission <i class="ph ph-play-circle text-base ml-2"></i>
-                            </button>
                         </div>
-                    </div>
+                    </article>
                 @empty
                     <div class="col-span-full text-center py-10 text-gray-500 italic">
                         Aucune émission enregistrée pour le moment.
                     </div>
                 @endforelse
             </div>
+
+            @if($emissions->isNotEmpty())
+                <div class="text-center mt-10">
+                    <a href="{{ route('partner.details', $emissions->first()->slug) }}"
+                        class="inline-flex items-center justify-center bg-[#991b1b] hover:bg-[#7f1d1d] text-white text-xs font-semibold px-6 py-2.5 rounded shadow transition duration-300">
+                        Voir plus de vidéos
+                    </a>
+                </div>
+            @endif
         </div>
     </section>
 
-    <!-- Section Appel à l'action / Interaction -->
-    <section class="bg-black py-16 md:py-24 text-white">
-        <div class="max-w-4xl mx-auto text-center px-6" data-aos="fade-up">
-            <h2 class="text-3xl md:text-4xl font-base mb-6">
-                Vous souhaitez participer ou <br class="hidden md:block"> proposer un sujet ?
-            </h2>
-            <p class="text-lg md:text-xl text-gray-400 font-medium max-w-2xl mx-auto mb-12">
-                Rejoignez nos plateaux ou suggérez vos thématiques et bénéficiez de l'audience qu'offre <strong>Elvirex Communication</strong> pour faire entendre votre voix au Bénin.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
-                <a href="{{ route('contact') }}" class="bg-[#CA161A] text-white font-bold py-4 px-10 rounded-xl hover:bg-red-700 transition-all w-full sm:w-auto flex items-center justify-center space-x-3 text-lg shadow-xl">
-                    <span>Nous contacter</span>
-                    <i class="ph ph-television"></i>
-                </a>
-            </div>
-        </div>
-    </section>
+   
 </main>
 @endsection
 
