@@ -38,7 +38,7 @@
                         </h1>
 
                         <!-- Paragraphe descriptif -->
-                        <p class="text-base sm:text-lg text-gray-600 font-normal leading-relaxed mb-8 max-w-8xl">
+                        <p class="text-base sm:text-lg text-gray-600 font-normal leading-relaxed mb-8 max-w-screen-2xl">
                             Nous vous aidons à bâtir une présence forte et cohérente, grâce à des solutions de communication
                             qui font grandir votre marque.
                         </p>
@@ -369,7 +369,7 @@
 
         <!-- Section Pourquoi choisir Elvirex -->
         <section class="py-16 md:py-24 bg-white overflow-hidden" data-aos="fade-up" data-aos-duration="400">
-            <div class="max-w-8xl mx-auto px-6 lg:px-8">
+            <div class="max-w-screen-2xl mx-auto px-6 lg:px-8">
 
                 <!-- En-tête centré -->
                 <div class="text-center mb-12 md:mb-14">
@@ -474,7 +474,7 @@
 
         <!-- Section Témoignages -->
         <section class="py-16 md:py-24 bg-[#F8F9FC] overflow-hidden" data-aos="fade-up" data-aos-duration="400">
-            <div class="max-w-8xl mx-auto px-6 lg:px-8">
+            <div class="max-w-screen-2xl mx-auto px-6 lg:px-8">
 
                 <!-- En-tête centré -->
                 <div class="text-center mb-12 md:mb-14">
@@ -565,7 +565,7 @@
 
         <!-- Section Dernières Nouvelles / Blog -->
         <section class="py-16 md:py-24 bg-white overflow-hidden" data-aos="fade-up" data-aos-duration="400">
-            <div class="max-w-8xl mx-auto px-6 lg:px-8">
+            <div class="max-w-screen-2xl mx-auto px-6 lg:px-8">
 
                 <!-- En-tête centré -->
                 <div class="text-center mb-12 md:mb-14">

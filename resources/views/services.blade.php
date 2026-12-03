@@ -30,9 +30,9 @@
             </div>
         </section>
 
-        <section class="p-8 md:p-12 bg-white" data-aos="fade-right" data-aos-duration="400">
+        <section id="conseil" class="p-8 md:p-12 bg-white" data-aos="fade-right" data-aos-duration="400">
             <div
-                class="max-w-8xl mx-auto flex flex-col md:flex-row gap-8 items-center bg-white rounded-2xl  p-4 md:p-6 border border-gray-100">
+                class="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-8 items-center bg-white rounded-2xl  p-4 md:p-6 border border-gray-100">
 
                 <div class="md:w-5/12 w-full overflow-hidden rounded-xl">
                     <img src="{{ asset('assets/images/Elvi_16.jpg') }}" alt="Gros plan d'un plateau de jeu d'échecs"
@@ -97,7 +97,7 @@
 
         <!-- Community managment-->
         <section id="community" class="p-8 md:p-12 bg-[#FAFAFA]" data-aos="fade-left" data-aos-duration="400">
-            <div class="max-w-8xl mx-auto flex flex-col md:flex-row gap-10 items-center">
+            <div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-10 items-center">
 
                 <div class="md:w-1/2 w-full p-2 md:p-4">
 
@@ -163,9 +163,9 @@
         </section>
 
         <!-- Publicité digitale-->
-        <section class="p-8 md:p-12 bg-white" data-aos="fade-right" data-aos-duration="400">
+        <section id="pub" class="p-8 md:p-12 bg-white" data-aos="fade-right" data-aos-duration="400">
             <div
-                class="max-w-8xl mx-auto flex flex-col md:flex-row gap-8 items-center bg-white rounded-2xl  p-4 md:p-6 border border-gray-100">
+                class="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-8 items-center bg-white rounded-2xl  p-4 md:p-6 border border-gray-100">
 
                 <div class="md:w-5/12 w-full overflow-hidden rounded-xl">
                     <img src="{{ asset('assets/images/Elvi_17.jpg') }}" alt="Gros plan d'un plateau de jeu d'échecs"
@@ -230,7 +230,7 @@
 
         <!-- Graphisme et identité visuelle-->
         <section id="design" class="p-8 md:p-12 bg-[#FAFAFA]" data-aos="fade-left" data-aos-duration="400">
-            <div class="max-w-8xl mx-auto flex flex-col md:flex-row gap-10 items-center">
+            <div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-10 items-center">
 
                 <div class="md:w-1/2 w-full p-2 md:p-4">
 
@@ -297,7 +297,7 @@
         <!-- Creation de site web -->
         <section id="web" class="p-8 md:p-12 bg-white" data-aos="fade-right" data-aos-duration="400">
             <div
-                class="max-w-8xl mx-auto flex flex-col md:flex-row gap-8 items-center bg-white rounded-2xl  p-4 md:p-6 border border-gray-100">
+                class="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-8 items-center bg-white rounded-2xl  p-4 md:p-6 border border-gray-100">
 
                 <div class="md:w-5/12 w-full overflow-hidden rounded-xl">
                     <img src="{{ asset('assets/images/Elvi_07.jpg') }}" alt="Gros plan d'un plateau de jeu d'échecs"
@@ -359,8 +359,8 @@
         </section>
 
         <!-- Formations -->
-        <section class="p-8 md:p-12 bg-[#FAFAFA]" data-aos="fade-left" data-aos-duration="400">
-            <div class="max-w-8xl mx-auto flex flex-col md:flex-row gap-10 items-center">
+        <section id="formation" class="p-8 md:p-12 bg-[#FAFAFA]" data-aos="fade-left" data-aos-duration="400">
+            <div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-10 items-center">
 
                 <div class="md:w-1/2 w-full p-2 md:p-4">
 
@@ -426,7 +426,7 @@
         <!-- Evènementiel -->
         <section id="event" class="p-8 md:p-12 " data-aos="fade-right" data-aos-duration="500">
             <div
-                class="max-w-8xl mx-auto flex flex-col md:flex-row gap-8 items-center bg-white rounded-2xl  p-4 md:p-6 border border-gray-100">
+                class="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-8 items-center bg-white rounded-2xl  p-4 md:p-6 border border-gray-100">
 
                 <div class="md:w-5/12 w-full overflow-hidden rounded-xl">
                     <img src="{{ asset('assets/images/Elvi_8.jpg') }}" alt="Gros plan d'un plateau de jeu d'échecs"
@@ -489,8 +489,8 @@
         </section>
 
         <!-- Recrutement-->
-        <section class="p-8 md:p-12 bg-[#FAFAFA]" data-aos="fade-left" data-aos-duration="400">
-            <div class="max-w-8xl mx-auto flex flex-col md:flex-row gap-10 items-center">
+        <section id="recrutement" class="p-8 md:p-12 bg-[#FAFAFA]" data-aos="fade-left" data-aos-duration="400">
+            <div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-10 items-center">
 
                 <div class="md:w-1/2 w-full p-2 md:p-4">
 

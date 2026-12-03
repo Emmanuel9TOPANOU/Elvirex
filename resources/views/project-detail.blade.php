@@ -12,7 +12,7 @@
     @endphp
 
 
-    <div class="project-detail-page mt-20 md:mt-24">
+    <div class="project-detail-page mt-24">
 
         <header class="project-detail-heading w-full max-w-none">
             <div class="project-detail-container">

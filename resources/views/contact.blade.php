@@ -311,7 +311,7 @@
                     </div>
 
                     <!-- COLONNE DROITE : COORDONNÉES + CARTE -->
-                    <div class="space-y-6">
+                    <div class="contact-details space-y-6">
                         <!-- Bloc Coordonnées -->
                         <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200">
                             <h3 class="font-bold text-black text-2xl mb-8">Nos coordonnées</h3>

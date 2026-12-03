@@ -177,8 +177,8 @@
                             class="h-12 w-auto">
                     </div>
                     <p class="text-gray-400 text-sm mb-6 leading-relaxed max-w-xs">
-                        Nous vous faisons gagner du temps en vous accompagnant dans votre stratégie de communication
-                        pour booster votre visibilité.
+                        Nous vous faisons gagner du temps en vous accompagnant dans votre stratégie de communication.
+                        
                     </p>
                     <div class="flex space-x-3">
                         @php
@@ -212,7 +212,7 @@
                     </p>
                     <ul class="space-y-3 text-sm">
                         <li><a href="{{ url('/') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Accueil</a></li>
-                        <li><a href="{{ url('/services') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Services</a></li>
+                        <li><a href="{{ url('/services') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors"> Nos Services</a></li>
                         <li><a href="{{ url('/portfolio') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Portfolio</a></li>
                         <li><a href="{{ url('/a-propos') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">À propos</a></li>
                         <li><a href="{{ url('/blog') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Blog</a></li>
@@ -232,11 +232,13 @@
                         Nos Services
                     </p>
                     <ul class="space-y-3 text-sm">
-                        <li><a href="{{ url('/services#community') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Community Management</a></li>
-                        <li><a href="{{ url('/services#web') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Création de Site Web</a></li>
-                        <li><a href="{{ url('/services#pub') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Publicité Digitale</a></li>
-                        <li><a href="{{ url('/services#event') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Événementiel</a></li>
-                        <li><a href="{{ url('/services#design') }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">Graphisme</a></li>
+                        @foreach (config('agency_services') as $service)
+                            <li>
+                                <a href="{{ url('/services#' . $service['anchor']) }}" class="text-gray-300 hover:text-[#CA161A] transition-colors">
+                                    {{ $service['label'] }}
+                                </a>
+                            </li>
+                        @endforeach
                     </ul>
                 </div>
 

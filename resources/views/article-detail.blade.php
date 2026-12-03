@@ -7,7 +7,7 @@
         preg_match_all('/[\p{L}\p{N}]+/u', strip_tags($article->content), $articleWords);
         $readingMinutes = max(1, (int) ceil(count($articleWords[0]) / 200));
     @endphp
-   <main class="blog-detail-page mt-20 md:mt-24">
+   <main class="blog-detail-page mt-24">
         
         <section class="detail-hero">
             <div class="detail-container">
@@ -43,10 +43,31 @@
                 </div>
 
                 <div class="detail-share">
-                    <span>Partager sur :</span>
-                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}" target="_blank" rel="noopener noreferrer" aria-label="Partager sur Facebook"><i class="ph ph-facebook-logo"></i></a>
-                    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode(url()->current()) }}" target="_blank" rel="noopener noreferrer" aria-label="Partager sur LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
-                    <a href="https://wa.me/?text={{ urlencode($article->title . ' ' . url()->current()) }}" target="_blank" rel="noopener noreferrer" aria-label="Partager sur WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+                    <span>Retrouvez-nous :</span>
+                    @php
+                        $socials = [
+                            [
+                                'icon' => 'ph-instagram-logo',
+                                'url' => 'https://www.instagram.com/elvirex_communication?igsh=MWJkY2I3eWwyazRraQ==',
+                                'label' => 'Instagram',
+                            ],
+                            [
+                                'icon' => 'ph-facebook-logo',
+                                'url' => 'https://www.facebook.com/profile.php?id=100081343812802',
+                                'label' => 'Facebook',
+                            ],
+                            [
+                                'icon' => 'ph-tiktok-logo',
+                                'url' => 'https://www.tiktok.com/@elvirex12?_r=1&_t=ZS-93xwMCUgCt2',
+                                'label' => 'TikTok',
+                            ],
+                        ];
+                    @endphp
+                    @foreach ($socials as $social)
+                        <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $social['label'] }}">
+                            <i class="ph {{ $social['icon'] }}"></i>
+                        </a>
+                    @endforeach
                 </div>
             </article>
 

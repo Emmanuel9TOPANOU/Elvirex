@@ -3,7 +3,7 @@
 @section('title', 'Portfolio - Projets réalisés')
 
 @section('content')
-    <main class="portfolio-page mt-20 md:mt-24">
+    <main class="portfolio-page mt-24">
         <section class="bg-[#F8F9FC] py-16 md:py-24 lg:py-32">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Titre -->
