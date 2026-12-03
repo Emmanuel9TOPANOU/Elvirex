@@ -183,23 +183,6 @@ nav ul li a.active-link {
 
 
 
-/* S'assurer que le backdrop-filter fonctionne sur l'élément parent */
-        #project-modal {
-            background-color: rgba(0, 0, 0, 0.4); /* Rendre l'arrière-plan semi-transparent pour le flou */
-            backdrop-filter: blur(4px); /* Application du flou sur l'arrière-plan */
-            -webkit-backdrop-filter: blur(4px); /* Support pour Safari */
-        }
-        /* Pour les navigateurs modernes qui supportent Tailwind */
-        @media (min-width: 768px) {
-             #project-modal {
-                 @apply backdrop-blur-sm; /* Utiliser la classe Tailwind pour le flou */
-             }
-        }
-
-
-
-
-
 .buttons-container {
     text-align: center;
     padding: 40px 20px; /* Espace autour du conteneur */
@@ -459,29 +442,271 @@ nav ul li a.active-link {
     .portfolio-item h3 { font-size: 1rem; }
 }
 
-/* Modal sizing: limiter la hauteur pour ne pas dépasser la fenêtre
-   et gérer le défilement interne si le contenu est trop grand. */
-#project-modal .modal-content {
-    width: min(920px, 95%); /* largeur maximale raisonnable, s'adapte aux petits écrans */
-    max-width: 520px;
-    max-height: calc(100vh - 4rem); /* laisse une marge au dessus et en dessous */
-    overflow: hidden; /* masque le débordement externe, on gère le scroll dans le corps */
+/* Portfolio project detail modal */
+#project-modal {
+    background: rgba(15, 23, 42, .55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+#project-modal .project-detail-modal {
+    width: min(1120px, 100%);
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    border-radius: 12px;
+}
+
+#project-modal .project-detail-close {
+    position: sticky;
+    top: 12px;
+    float: right;
+    margin: 12px 12px -52px 0;
+}
+
+.project-detail-header {
+    position: relative;
+    padding: 38px 28px 30px;
+    padding-right: 64px;
+    background: #f7f8fb;
+}
+
+.project-detail-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+}
+
+.project-detail-header h1 {
+    margin: 0 0 5px;
+    color: #111827;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.project-detail-header nav {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    color: #667085;
+    font-size: 11px;
 }
 
-#modal-image-container {
-    height: clamp(160px, 30vh, 320px); /* image adaptée selon la hauteur d'écran */
+.project-detail-header nav a {
+    color: inherit;
+    text-decoration: none;
 }
 
-#project-modal .modal-content > .p-6 {
-    overflow-y: auto; /* contenu scrollable si dépasse max-height */
-    padding-right: 1rem; /* espace pour le scroll */
+.project-detail-header nav a:hover {
+    color: #a21215;
 }
 
-/* Amélioration : s'assurer que le bouton fermer reste visible */
-#project-modal #close-modal {
-    z-index: 20;
+.project-detail-header nav [aria-current="page"] {
+    overflow: hidden;
+    color: #c9252c;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.project-detail-body {
+    padding: 26px 28px 40px;
+}
+
+.project-detail-category {
+    display: table;
+    margin: 0 0 10px;
+    padding: 3px 8px;
+    border: 1px solid #fca5a5;
+    border-radius: 999px;
+    background: #fff;
+    color: #b91c1c;
+    font-size: 10px;
+    line-height: 1.2;
+}
+
+.project-detail-cover {
+    overflow: hidden;
+    aspect-ratio: 2.1 / 1;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #f3f4f6;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .12);
+}
+
+.project-detail-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(210px, 1fr);
+    align-items: start;
+    gap: 20px;
+    padding: 30px 2px 0;
+}
+
+.project-detail-content h2,
+.project-info-panel h2 {
+    margin: 0 0 9px;
+    color: #1f2937;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.project-detail-description,
+.project-contact-panel p {
+    margin: 0;
+    color: #7b8492;
+    font-size: 11px;
+    line-height: 1.65;
+    white-space: pre-line;
+}
+
+.project-detail-section {
+    margin-top: 20px;
+}
+
+.project-feature-list {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    color: #7b8492;
+    font-size: 10px;
+    line-height: 1.5;
+    list-style: none;
+}
+
+.project-feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.project-feature-list li::before {
+    content: "✓";
+    color: #e5b420;
+    font-size: 13px;
+    flex: 0 0 auto;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 20px;
+}
+
+.project-tags:empty {
+    display: none;
+}
+
+.project-tags span {
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #f3f4f6;
+    color: #596273;
+    font-size: 10px;
+}
+
+.project-detail-sidebar {
+    display: grid;
+    gap: 10px;
+}
+
+.project-info-panel {
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.project-info-panel dl {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+}
+
+.project-info-panel dl div {
+    display: grid;
+    grid-template-columns: minmax(70px, .9fr) minmax(0, 1.1fr);
+    gap: 5px;
+    align-items: start;
+    font-size: 10px;
+}
+
+.project-info-panel dt {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #87909e;
+}
+
+.project-info-panel dt i {
+    font-size: 12px;
+}
+
+.project-info-panel dd {
+    margin: 0;
+    color: #374151;
+    font-weight: 500;
+}
+
+.project-contact-panel a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+    padding: 9px 10px;
+    border-radius: 5px;
+    background: #a21215;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .2s ease;
+}
+
+.project-contact-panel a:hover {
+    background: #850e11;
+}
+
+@media (max-width: 560px) {
+    #project-modal {
+        padding: 8px;
+    }
+
+    #project-modal .project-detail-modal {
+        max-height: calc(100vh - 16px);
+        border-radius: 8px;
+    }
+
+    .project-detail-header {
+        padding: 32px 16px 24px;
+    }
+
+    .project-detail-header h1 {
+        font-size: 25px;
+    }
+
+    .project-detail-body {
+        padding: 20px 16px 28px;
+    }
+
+    .project-detail-cover {
+        aspect-ratio: 4 / 3;
+    }
+
+    .project-detail-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding-top: 24px;
+    }
 }
 
 

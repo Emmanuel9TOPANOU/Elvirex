@@ -370,47 +370,70 @@
 
 
 
-        <div id="project-modal" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4">
-            <div class="modal-content bg-white rounded-lg max-w-xl w-full mx-auto shadow-2xl relative">
+        <div id="project-modal" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4"
+            role="dialog" aria-modal="true" aria-labelledby="modal-page-title">
+            <div class="modal-content project-detail-modal bg-white rounded-lg w-full mx-auto shadow-2xl relative">
 
-                <button id="close-modal"
-                    class="absolute top-4 right-4 text-gray-700 hover:text-red-600 transition duration-150 z-10 bg-white rounded-full p-1 border border-gray-200">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-
-                <div id="modal-image-container" class="h-56 overflow-hidden rounded-t-lg">
-                    <img id="modal-image" src="" alt="Image du projet" class="w-full h-full object-cover">
-                </div>
-
-                <div class="p-6 space-y-5">
-
-                    <div>
-                        <p id="modal-category" class="text-sm font-bold text-red-600 uppercase mb-1"></p>
-                        <h2 id="modal-title" class="text-2xl font-extrabold text-gray-900"></h2>
-                        <p id="modal-description" class="text-base text-gray-600 mt-3 leading-relaxed"></p>
-                    </div>
-
-                    <div id="modal-meta" class="space-y-4">
-                        <p id="modal-client" class="text-sm text-gray-600"><strong>Client :</strong> <span></span></p>
-
-                        <ul id="modal-results" class="list-none space-y-2 text-gray-700"></ul>
-
-                        <div id="modal-tags" class="flex flex-wrap gap-2"></div>
-                    </div>
-
-                    <hr class="border-gray-100">
-
-                    <a href="contact.html"
-                        class="mt-6 w-full px-6 py-3 text-lg font-bold text-white bg-red-600 rounded-lg hover:bg-red-700 transition duration-300 shadow-xl flex items-center justify-center">
-                        Demander un projet similaire
-                        <svg class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <header class="project-detail-header">
+                    <button id="close-modal"
+                        class="project-detail-close text-gray-700 hover:text-red-600 transition duration-150 z-10 bg-white rounded-full p-1 border border-gray-200"
+                        type="button" aria-label="Fermer les détails du projet">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                d="M6 18L18 6M6 6l12 12" />
                         </svg>
-                    </a>
+                    </button>
+                    <h1 id="modal-page-title">Portfolio</h1>
+                    <nav aria-label="Fil d’Ariane">
+                        <a href="index.html">Accueil</a>
+                        <span aria-hidden="true">›</span>
+                        <a href="portfolio.html">Portfolio</a>
+                        <span aria-hidden="true">›</span>
+                        <span id="modal-breadcrumb-title" aria-current="page"></span>
+                    </nav>
+                </header>
+
+                <div class="project-detail-body">
+                    <p id="modal-category" class="project-detail-category"></p>
+                    <div id="modal-image-container" class="project-detail-cover">
+                        <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="project-detail-layout">
+                        <article class="project-detail-content">
+                            <h2>À propos du projet</h2>
+                            <p id="modal-description" class="project-detail-description"></p>
+
+                            <section id="modal-results-section" class="project-detail-section hidden">
+                                <h2>Résultats clés</h2>
+                                <ul id="modal-results" class="project-feature-list"></ul>
+                            </section>
+
+                            <div id="modal-tags" class="project-tags" aria-label="Expertises du projet"></div>
+                        </article>
+
+                        <aside class="project-detail-sidebar">
+                            <section class="project-info-panel">
+                                <h2>Détails du projet</h2>
+                                <dl>
+                                    <div>
+                                        <dt><i class="ph ph-user" aria-hidden="true"></i> Client</dt>
+                                        <dd id="modal-client"></dd>
+                                    </div>
+                                    <div>
+                                        <dt><i class="ph ph-tag" aria-hidden="true"></i> Catégorie</dt>
+                                        <dd id="modal-category-detail"></dd>
+                                    </div>
+                                </dl>
+                            </section>
+
+                            <section class="project-info-panel project-contact-panel">
+                                <h2>Vous avez un projet similaire ?</h2>
+                                <p>Parlons de votre besoin et imaginons ensemble une solution adaptée.</p>
+                                <a href="contact.html">Demander un devis</a>
+                            </section>
+                        </aside>
+                    </div>
                 </div>
             </div>
         </div>
